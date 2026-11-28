@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Xカード管理</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101014;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 24px 16px;
+}
+h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.subtitle {
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+.panel {
+  background: #1b1b22;
+  border: 1px solid #303038;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 14px;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  background: #111116;
+  color: white;
+  border: 1px solid #393940;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.upload {
+  display: block;
+  padding: 38px 12px;
+  text-align: center;
+  border: 2px dashed #555;
+  border-radius: 12px;
+  cursor: pointer;
+}
+#preview {
+  display: none;
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #ff3986;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 16px;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: .5;
+}
+.secondary {
+  background: #33333d;
+}
+#result {
+  display: none;
+}
+#status {
+  font-size: 13px;
+  color: #ff98bd;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Xリンクカード作成</h1>
+<p class="subtitle">画像付きの投稿用リンクを作成</p>
+
+<section class="panel">
+
+<label class="upload" for="file">
+写真を選択する ＋
+</label>
+
+<input type="file" id="file"
+accept="image/jpeg,image/png,image/webp"
+hidden>
+
+<img id="preview" alt="選択した画像">
+
+<label for="title">カードタイトル</label>
+<input id="title" value="素人ちゃんねる"
+maxlength="70">
+
+<label for="url">リンク先URL</label>
+<input id="url" type="url"
+value="https://shirochan-nel.netlify.app/">
+
+<label for="password">管理者パスワード</label>
+<input id="password" type="password"
+placeholder="パスワードを入力">
+
+<button id="generate">
+投稿用リンクを生成
+</button>
+
+<p id="status"></p>
+
+</section>
+
+<section class="panel" id="result">
+
+<label>生成された投稿用URL</label>
+<input id="shareUrl" readonly>
+
+<button id="copy">URLをコピー</button>
+
+<button id="post" class="secondary">
+Xでポストする
+</button>
+
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let imageData = "";
+
+$("file").addEventListener("change", async e => {
+
+  const file = e.target.files[0];
+
+  if (!file) return;
+
+  imageData = "";
+
+  if (file.size > 4000000) {
+    $("status").textContent =
+      "4MB以下の画像を選択してください";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    imageData = reader.result;
+    $("preview").src = imageData;
+    $("preview").style.display = "block";
+    $("status").textContent = "";
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+$("generate").onclick = async () => {
+
+  if (!imageData) {
+    $("status").textContent =
+      "写真を選択してください";
+    return;
+  }
+
+  if (!$("password").value) {
+    $("status").textContent =
+      "パスワードを入力してください";
+    return;
+  }
+
+  $("generate").disabled = true;
+  $("result").style.display = "none";
+  $("status").textContent = "生成中...";
+
+  try {
+
+    const response = await fetch(
+      "/.netlify/functions/create-card",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          image: imageData,
+          title: $("title").value,
+          url: $("url").value,
+          password: $("password").value
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        "カード生成に失敗しました"
+      );
+    }
+
+    const data = await response.json();
+
+    $("shareUrl").value = data.url;
+    $("result").style.display = "block";
+    $("status").textContent = "生成完了";
+
+  } catch (error) {
+
+    $("status").textContent = error.message;
+
+  } finally {
+
+    $("generate").disabled = false;
+
+  }
+
+};
+
+$("copy").onclick = async () => {
+
+  try {
+    await navigator.clipboard.writeText(
+      $("shareUrl").value
+    );
+    $("copy").textContent = "コピーしました";
+  } catch {
+    $("shareUrl").select();
+    $("status").textContent =
+      "URLを手動でコピーしてください";
+  }
+
+};
+
+$("post").onclick = () => {
+
+  location.href =
+    "https://twitter.com/intent/tweet?url=" +
+    encodeURIComponent($("shareUrl").value);
+
+};
+</script>
+</body>
+</html>
