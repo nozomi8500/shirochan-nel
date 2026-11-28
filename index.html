@@ -6,6 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="tkH60kNLPcb1HnbdebzQK2uB07ltGAHYL5MNfWearug">
 
+<link rel="preconnect" href="https://wbcjcpnwgthsnwmwimcq.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="//js.wpadmngr.com">
+<link rel="dns-prefetch" href="//img.youtube.com">
+
 <title>素人ちゃんねる</title>
 <meta name="description" content="素人ちゃんねる。動画を検索し、タグや出演者から動画を探せる動画まとめサイト。">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -94,7 +99,10 @@ input,textarea,select{
   outline:none
 }
 
-input:focus,textarea:focus,select:focus{border-color:var(--pink)}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--pink)
+}
+
 textarea{resize:vertical;min-height:90px}
 .hidden{display:none!important}
 
@@ -150,8 +158,16 @@ main{
   flex-wrap:wrap
 }
 
-.result-count{color:var(--muted);font-size:13px}
-select.sort-select{width:auto;min-width:140px}
+.result-count{
+  color:var(--muted);
+  font-size:13px
+}
+
+select.sort-select{
+  width:auto;
+  min-width:140px
+}
+
 .tag-area{margin:28px 0 24px}
 
 .section-label{
@@ -161,7 +177,11 @@ select.sort-select{width:auto;min-width:140px}
   margin-bottom:12px
 }
 
-.tag-list{display:flex;flex-wrap:wrap;gap:8px}
+.tag-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px
+}
 
 .tag-chip,.actress-chip{
   display:inline-flex;
@@ -215,7 +235,9 @@ select.sort-select{width:auto;min-width:140px}
   transition:transform .25s ease
 }
 
-.video-card:hover .thumbnail{transform:scale(1.035)}
+.video-card:hover .thumbnail{
+  transform:scale(1.035)
+}
 
 .thumb-placeholder{
   width:100%;
@@ -294,7 +316,10 @@ footer{
   transition:color .2s,opacity .2s
 }
 
-.admin-link:hover{color:var(--pink);opacity:1}
+.admin-link:hover{
+  color:var(--pink);
+  opacity:1
+}
 
 .admin-link:focus-visible{
   outline:1px solid var(--pink);
@@ -365,7 +390,9 @@ footer{
   margin-top:18px
 }
 
-.player-modal .modal-panel{width:min(1050px,100%)}
+.player-modal .modal-panel{
+  width:min(1050px,100%)
+}
 
 .player-frame{
   width:100%;
@@ -399,8 +426,16 @@ footer{
   margin-bottom:15px
 }
 
-.settings-section h3{margin:0 0 12px;font-size:16px}
-.tag-manage-list{display:flex;flex-wrap:wrap;gap:8px}
+.settings-section h3{
+  margin:0 0 12px;
+  font-size:16px
+}
+
+.tag-manage-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px
+}
 
 .toast{
   position:fixed;
@@ -418,7 +453,9 @@ footer{
   text-align:center
 }
 
-.detail-modal .modal-panel{width:min(850px,100%)}
+.detail-modal .modal-panel{
+  width:min(850px,100%)
+}
 
 .detail-thumbnail{
   display:block;
@@ -448,8 +485,18 @@ footer{
   overflow-wrap:anywhere
 }
 
-.detail-meta{color:var(--muted);font-size:12px;margin:12px 0}
-.detail-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.detail-meta{
+  color:var(--muted);
+  font-size:12px;
+  margin:12px 0
+}
+
+.detail-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0
+}
 
 .detail-description{
   color:#e4cddd;
@@ -466,7 +513,6 @@ footer{
   margin-top:8px
 }
 
-/* 個別動画ページ */
 .video-page-back{
   display:inline-block;
   margin-bottom:16px;
@@ -475,7 +521,9 @@ footer{
   font-size:14px
 }
 
-.video-page-back:hover{text-decoration:underline}
+.video-page-back:hover{
+  text-decoration:underline
+}
 
 .video-page-content{
   max-width:900px;
@@ -506,7 +554,8 @@ footer{
   opacity:.9
 }
 
-/* ClickAdilla 広告枠 */
+/* 広告枠 */
+
 .ad-slot{
   position:relative;
   display:flex;
@@ -579,8 +628,66 @@ footer{
   margin-right:auto !important
 }
 
+/* 高速化用：画面外の描画負荷を削減 */
+
+@supports(content-visibility:auto){
+  #videoGridBottom .video-card{
+    content-visibility:auto;
+    contain-intrinsic-size:auto 180px
+  }
+}
+
+/* 読み込み中の仮表示 */
+
+.skeleton{
+  pointer-events:none
+}
+
+.skeleton-thumb,
+.skeleton-line{
+  background:linear-gradient(
+    100deg,
+    #241724 20%,
+    #392639 50%,
+    #241724 80%
+  );
+  background-size:200% 100%;
+  animation:skeleton-loading 1.5s infinite linear
+}
+
+.skeleton-thumb{
+  aspect-ratio:16/9;
+  border-radius:var(--radius);
+  border:1px solid #342334
+}
+
+.skeleton-line{
+  height:13px;
+  border-radius:4px;
+  margin:12px 2px 8px;
+  width:90%
+}
+
+.skeleton-line.short{
+  width:45%;
+  height:10px
+}
+
+@keyframes skeleton-loading{
+  from{background-position:200% 0}
+  to{background-position:0 0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .skeleton-thumb,.skeleton-line{
+    animation:none
+  }
+}
+
 @media(min-width:1100px){
-  .video-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .video-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr))
+  }
 }
 
 @media(max-width:760px){
@@ -662,7 +769,9 @@ footer{
     margin-right:auto !important
   }
 
-  .video-page-content .detail-title{font-size:20px}
+  .video-page-content .detail-title{
+    font-size:20px
+  }
 }
 
 @media(max-width:380px){
@@ -712,7 +821,33 @@ footer{
       </div>
     </div>
 
-    <section id="videoGridTop" class="video-grid"></section>
+    <section id="videoGridTop" class="video-grid">
+
+      <article class="video-card skeleton">
+        <div class="skeleton-thumb"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+      </article>
+
+      <article class="video-card skeleton">
+        <div class="skeleton-thumb"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+      </article>
+
+      <article class="video-card skeleton">
+        <div class="skeleton-thumb"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+      </article>
+
+      <article class="video-card skeleton">
+        <div class="skeleton-thumb"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+      </article>
+
+    </section>
 
     <!-- 広告2：4本目の動画の後 -->
     <div id="middleAdSlot" class="ad-slot ad-slot-middle" aria-label="広告">
@@ -752,6 +887,7 @@ footer{
   <!-- 個別動画ページ -->
   <section id="videoPage" class="hidden">
     <div class="video-page-content">
+
       <a href="/" id="videoPageBack" class="video-page-back">← 動画一覧に戻る</a>
 
       <div id="videoPageThumbnail"></div>
@@ -776,6 +912,7 @@ footer{
          rel="noopener noreferrer">
         動画サイトで開く ↗
       </a>
+
     </div>
   </section>
 
@@ -790,6 +927,7 @@ footer{
 
 <div id="detailModal" class="modal detail-modal hidden">
   <div class="modal-panel">
+
     <div class="modal-head">
       <h2>動画詳細</h2>
       <button class="close-button" data-close="detailModal">×</button>
@@ -815,87 +953,163 @@ footer{
       <button id="detailPageButton">個別ページを開く</button>
       <button id="detailBackButton">一覧に戻る</button>
     </div>
+
   </div>
 </div>
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 (function(){
 "use strict";
 
-const SUPABASE_URL = "https://wbcjcpnwgthsnwmwimcq.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wI35EBfLjmNSWSfoSdOTOg_yakM_OdI";
+const SUPABASE_URL =
+  "https://wbcjcpnwgthsnwmwimcq.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_wI35EBfLjmNSWSfoSdOTOg_yakM_OdI";
+
 const STORAGE_BUCKET = "thumbnails";
-const SITE_URL = "https://shirochan-nel.netlify.app/";
+
+const SITE_URL =
+  "https://shirochan-nel.netlify.app/";
+
+const CACHE_KEY = "shirochan_videos_fast_v1";
+const CACHE_TTL = 30000;
+
+const VIDEO_COLUMNS =
+  "id,created_at,title,url,thumbnail,actress,tags,description,sort_order,views";
 
 const $ = id => document.getElementById(id);
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const dateFormatter = new Intl.DateTimeFormat("ja-JP");
 
 let videos = [];
+let videoMap = new Map();
+
+let allTags = [];
+let allActresses = [];
+
 let activeTag = "";
 let activeActress = "";
+
 let currentVideoId = null;
-let toastTimer = null;
 let currentPageMode = "listing";
-let countedVideoIds = new Set();
 
+let toastTimer = null;
+let listingDirty = true;
+let dataReady = false;
+
+let rawDataSignature = "";
+let clientPromise = null;
+
+const countedVideoIds = new Set();
 const pendingViewUpdates = new Map();
+const confirmedViews = new Map();
 
-function escapeHTML(v) {
-  return String(v ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
+const thumbnailCache = new Map();
+const cardCache = new Map();
+
+const metadata = {
+  description:document.querySelector('meta[name="description"]'),
+  ogTitle:document.querySelector('meta[property="og:title"]'),
+  ogDescription:document.querySelector('meta[property="og:description"]'),
+  ogType:document.querySelector('meta[property="og:type"]'),
+  ogUrl:document.querySelector('meta[property="og:url"]'),
+  ogImage:document.querySelector('meta[property="og:image"]'),
+  twitterTitle:document.querySelector('meta[name="twitter:title"]'),
+  twitterDescription:document.querySelector('meta[name="twitter:description"]')
+};
+
+function debounce(fn,delay=120){
+  let timer;
+
+  return function(...args){
+    clearTimeout(timer);
+
+    timer=setTimeout(()=>{
+      fn.apply(this,args);
+    },delay);
+  };
 }
 
-/*
-  タグ・出演女優名の正規化
-  ・カンマ、読点、改行で分割
-  ・JSON配列形式の文字列にも対応
-  ・前後の余計な引用符・角括弧を除去
-  ・重複を取り除く
-*/
-function parseTags(v) {
-  function cleanItem(value) {
-    let item = String(value ?? "").trim();
+function getClient(){
+  if(clientPromise) return clientPromise;
 
-    // 前後に付いた余計な記号だけを除去する
-    item = item.replace(/^[\s"'“”‘’「」『』\[\]［］]+|[\s"'“”‘’「」『』\[\]［］]+$/g, "");
+  clientPromise = new Promise((resolve,reject)=>{
 
-    return item.trim();
-  }
-
-  let items = [];
-
-  if (Array.isArray(v)) {
-    items = v;
-
-  } else {
-    const raw = String(v ?? "").trim();
-
-    if (!raw) return [];
-
-    // ["タグ1","タグ2"] のようなJSON配列にも対応
-    if (raw.startsWith("[") && raw.endsWith("]")) {
-      try {
-        const parsed = JSON.parse(raw);
-
-        if (Array.isArray(parsed)) {
-          items = parsed;
-        }
-      } catch(e) {
-        // JSONとして解析できない場合は通常の区切り処理へ
+    function initialise(){
+      try{
+        resolve(
+          window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+          )
+        );
+      }catch(error){
+        reject(error);
       }
     }
 
-    if (!items.length) {
-      items = raw.split(/[,\u3001\n\r]+/);
+    if(window.supabase){
+      initialise();
+      return;
+    }
+
+    const script=document.createElement("script");
+
+    script.src=
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+
+    script.async=true;
+    script.onload=initialise;
+
+    script.onerror=()=>{
+      reject(new Error("Supabase SDKの読み込みに失敗しました"));
+    };
+
+    document.head.appendChild(script);
+  }).catch(error=>{
+    clientPromise=null;
+    throw error;
+  });
+
+  return clientPromise;
+}
+
+function parseTags(v){
+
+  function cleanItem(value){
+    return String(value ?? "")
+      .trim()
+      .replace(
+        /^[\s"'“”‘’「」『』\[\]［］]+|[\s"'“”‘’「」『』\[\]［］]+$/g,
+        ""
+      )
+      .trim();
+  }
+
+  let items=[];
+
+  if(Array.isArray(v)){
+    items=v;
+  }else{
+    const raw=String(v ?? "").trim();
+
+    if(!raw) return [];
+
+    if(raw.startsWith("[") && raw.endsWith("]")){
+      try{
+        const parsed=JSON.parse(raw);
+
+        if(Array.isArray(parsed)){
+          items=parsed;
+        }
+      }catch(e){}
+    }
+
+    if(!items.length){
+      items=raw.split(/[,\u3001\n\r]+/);
     }
   }
 
@@ -904,160 +1118,242 @@ function parseTags(v) {
   )];
 }
 
-function toMillis(v) {
-  if (v === undefined || v === null || v === "") return Date.now();
+function toMillis(v){
 
-  const n = Number(v);
-  if (Number.isFinite(n) && n > 0) return n;
+  if(v===undefined || v===null || v===""){
+    return Date.now();
+  }
 
-  const d = Date.parse(v);
-  return Number.isFinite(d) ? d : Date.now();
+  const n=Number(v);
+
+  if(Number.isFinite(n) && n>0){
+    return n;
+  }
+
+  const d=Date.parse(v);
+
+  return Number.isFinite(d)
+    ? d
+    : Date.now();
 }
 
-function normaliseVideo(v) {
-  const s = v || {};
+function normaliseVideo(v){
 
-  return {
-    id: String(s.id ?? ""),
-    title: String(s.title || s.name || "無題の動画"),
-    url: String(s.url || s.videoUrl || ""),
-    thumbnail: String(s.thumbnail || s.thumbnailUrl || s.image || ""),
-    tags: parseTags(s.tags || s.tag || ""),
-    actresses: parseTags(s.actresses || s.actress || s.performers || s.cast || ""),
-    description: String(s.description || s.desc || ""),
-    views: Number(s.views ?? 0),
-    createdAt: toMillis(s.created_at || s.createdAt || s.created || s.timestamp),
-    updatedAt: toMillis(s.updated_at || s.updatedAt)
+  const s=v || {};
+
+  const video={
+    id:String(s.id ?? ""),
+    title:String(s.title || s.name || "無題の動画"),
+    url:String(s.url || s.videoUrl || ""),
+    thumbnail:String(s.thumbnail || s.thumbnailUrl || s.image || ""),
+    tags:parseTags(s.tags || s.tag || ""),
+    actresses:parseTags(
+      s.actresses || s.actress || s.performers || s.cast || ""
+    ),
+    description:String(s.description || s.desc || ""),
+    views:Number(s.views ?? 0) || 0,
+    createdAt:toMillis(
+      s.created_at || s.createdAt || s.created || s.timestamp
+    ),
+    updatedAt:toMillis(s.updated_at || s.updatedAt)
   };
+
+  video.searchText=[
+    video.title,
+    video.description,
+    video.url,
+    ...video.tags,
+    ...video.actresses
+  ].join(" ").toLocaleLowerCase();
+
+  video.dateText=dateFormatter.format(
+    new Date(video.createdAt)
+  );
+
+  return video;
 }
 
-function notify(message) {
-  const el = $("toast");
-  el.textContent = message;
+function notify(message){
+
+  const el=$("toast");
+
+  el.textContent=message;
   el.classList.remove("hidden");
 
   clearTimeout(toastTimer);
 
-  toastTimer = setTimeout(() => {
+  toastTimer=setTimeout(()=>{
     el.classList.add("hidden");
-  }, 3000);
+  },3000);
 }
 
-function resolveThumbnail(value) {
-  const raw = String(value || "").trim();
+function isSafeHttpUrl(value){
 
-  if (!raw) return "";
+  try{
+    const url=new URL(value);
 
-  if (
+    return ["http:","https:"].includes(
+      url.protocol
+    );
+
+  }catch(e){
+    return false;
+  }
+}
+
+function resolveThumbnail(value){
+
+  const raw=String(value || "").trim();
+
+  if(!raw) return "";
+
+  if(
     /^https?:\/\//i.test(raw) ||
     /^data:image\//i.test(raw) ||
     /^blob:/i.test(raw)
-  ) {
+  ){
     return raw;
   }
 
-  let path = raw.replace(/^\/+/, "");
+  let path=raw.replace(/^\/+/,"");
 
-  if (path.startsWith(STORAGE_BUCKET + "/")) {
-    path = path.slice(STORAGE_BUCKET.length + 1);
+  if(path.startsWith(STORAGE_BUCKET+"/")){
+    path=path.slice(STORAGE_BUCKET.length+1);
   }
 
-  if (!path) return "";
+  if(!path) return "";
 
-  try {
-    return client.storage
-      .from(STORAGE_BUCKET)
-      .getPublicUrl(path)?.data?.publicUrl || "";
-  } catch(error) {
-    console.error("サムネイルURLの生成に失敗しました:", error);
-    return "";
-  }
+  return SUPABASE_URL+
+    "/storage/v1/object/public/"+
+    STORAGE_BUCKET+"/"+
+    path.split("/").map(encodeURIComponent).join("/");
 }
 
-function getVideoPageUrl(id) {
-  const url = new URL(SITE_URL);
-  url.searchParams.set("video", String(id));
+function getYouTubeId(url){
+
+  try{
+    const p=new URL(url);
+    const h=p.hostname.replace(/^www\./,"");
+
+    if(h==="youtu.be"){
+      return p.pathname.split("/").filter(Boolean)[0] || "";
+    }
+
+    if(
+      h==="youtube.com" ||
+      h.endsWith(".youtube.com") ||
+      h==="youtube-nocookie.com" ||
+      h.endsWith(".youtube-nocookie.com")
+    ){
+      if(p.searchParams.get("v")){
+        return p.searchParams.get("v");
+      }
+
+      const a=p.pathname.split("/").filter(Boolean);
+
+      if(["embed","shorts","live","v"].includes(a[0])){
+        return a[1] || "";
+      }
+    }
+
+  }catch(e){}
+
+  return "";
+}
+
+function getThumbnail(v){
+
+  const key=JSON.stringify([
+    v.id,v.thumbnail,v.url
+  ]);
+
+  if(thumbnailCache.has(key)){
+    return thumbnailCache.get(key);
+  }
+
+  let result=resolveThumbnail(v.thumbnail);
+
+  if(!result){
+    const id=getYouTubeId(v.url);
+
+    result=id
+      ? "https://img.youtube.com/vi/"+
+        encodeURIComponent(id)+"/hqdefault.jpg"
+      : "";
+  }
+
+  thumbnailCache.set(key,result);
+
+  return result;
+}
+
+function getVideoPageUrl(id){
+
+  const url=new URL(SITE_URL);
+
+  url.searchParams.set("video",String(id));
+
   return url.href;
 }
 
-function updateMetaForHome() {
-  document.title = "素人ちゃんねる";
+function updateMetaForHome(){
 
-  const description =
+  const title="素人ちゃんねる";
+
+  const description=
     "素人ちゃんねる。動画を検索し、タグや出演者から動画を探せる動画まとめサイト。";
 
-  document.querySelector('meta[name="description"]').content = description;
+  document.title=title;
 
-  $("canonicalUrl").href = SITE_URL;
+  metadata.description.content=description;
 
-  document.querySelector('meta[property="og:title"]').content =
-    "素人ちゃんねる";
+  $("canonicalUrl").href=SITE_URL;
 
-  document.querySelector('meta[property="og:description"]').content =
-    description;
+  metadata.ogTitle.content=title;
+  metadata.ogDescription.content=description;
+  metadata.ogType.content="website";
+  metadata.ogUrl.content=SITE_URL;
+  metadata.ogImage.content="";
 
-  document.querySelector('meta[property="og:type"]').content =
-    "website";
+  metadata.twitterTitle.content=title;
+  metadata.twitterDescription.content=description;
 
-  document.querySelector('meta[property="og:url"]').content =
-    SITE_URL;
-
-  document.querySelector('meta[property="og:image"]').content = "";
-
-  document.querySelector('meta[name="twitter:title"]').content =
-    "素人ちゃんねる";
-
-  document.querySelector('meta[name="twitter:description"]').content =
-    description;
-
-  $("videoStructuredData").textContent = JSON.stringify({
+  $("videoStructuredData").textContent=JSON.stringify({
     "@context":"https://schema.org",
     "@type":"WebSite",
-    "name":"素人ちゃんねる",
+    "name":title,
     "url":SITE_URL
   });
 }
 
-function updateMetaForVideo(video) {
-  const title = video.title + " | 素人ちゃんねる";
+function updateMetaForVideo(video){
 
-  const description = (
+  const title=video.title+" | 素人ちゃんねる";
+
+  const description=(
     video.description ||
-    video.title + "。素人ちゃんねるで動画の詳細を確認できます。"
-  ).slice(0, 300);
+    video.title+"。素人ちゃんねるで動画の詳細を確認できます。"
+  ).slice(0,300);
 
-  const pageUrl = getVideoPageUrl(video.id);
-  const thumbnail = getThumbnail(video);
+  const pageUrl=getVideoPageUrl(video.id);
+  const thumbnail=getThumbnail(video);
 
-  document.title = title;
+  document.title=title;
 
-  document.querySelector('meta[name="description"]').content =
-    description;
+  metadata.description.content=description;
 
-  $("canonicalUrl").href = pageUrl;
+  $("canonicalUrl").href=pageUrl;
 
-  document.querySelector('meta[property="og:title"]').content =
-    title;
+  metadata.ogTitle.content=title;
+  metadata.ogDescription.content=description;
+  metadata.ogType.content="article";
+  metadata.ogUrl.content=pageUrl;
+  metadata.ogImage.content=thumbnail;
 
-  document.querySelector('meta[property="og:description"]').content =
-    description;
+  metadata.twitterTitle.content=title;
+  metadata.twitterDescription.content=description;
 
-  document.querySelector('meta[property="og:type"]').content =
-    "article";
-
-  document.querySelector('meta[property="og:url"]').content =
-    pageUrl;
-
-  document.querySelector('meta[property="og:image"]').content =
-    thumbnail;
-
-  document.querySelector('meta[name="twitter:title"]').content =
-    title;
-
-  document.querySelector('meta[name="twitter:description"]').content =
-    description;
-
-  $("videoStructuredData").textContent = JSON.stringify({
+  $("videoStructuredData").textContent=JSON.stringify({
     "@context":"https://schema.org",
     "@type":"VideoObject",
     "name":video.title,
@@ -1068,8 +1364,12 @@ function updateMetaForVideo(video) {
     "embedUrl":isSafeHttpUrl(video.url) ? video.url : undefined,
     "interactionStatistic":{
       "@type":"InteractionCounter",
-      "interactionType":{"@type":"WatchAction"},
-      "userInteractionCount":Math.max(0, Number(video.views) || 0)
+      "interactionType":{
+        "@type":"WatchAction"
+      },
+      "userInteractionCount":Math.max(
+        0,Number(video.views)||0
+      )
     },
     "publisher":{
       "@type":"Organization",
@@ -1079,505 +1379,787 @@ function updateMetaForVideo(video) {
   });
 }
 
-function isSafeHttpUrl(value) {
-  try {
-    const url = new URL(value);
-    return ["http:","https:"].includes(url.protocol);
-  } catch(e) {
-    return false;
+/* キャッシュ */
+
+function readCache(){
+
+  try{
+    const raw=localStorage.getItem(CACHE_KEY);
+
+    if(!raw) return null;
+
+    const cached=JSON.parse(raw);
+    const age=Date.now()-Number(cached.savedAt);
+
+    if(
+      !Array.isArray(cached.data) ||
+      !Number.isFinite(age) ||
+      age<0 ||
+      age>CACHE_TTL
+    ){
+      localStorage.removeItem(CACHE_KEY);
+      return null;
+    }
+
+    return cached.data;
+
+  }catch(e){
+    return null;
   }
 }
 
-async function loadVideos() {
-  const { data, error } = await client
-    .from("videos")
-    .select("id,created_at,title,url,thumbnail,actress,tags,description,sort_order,views")
-    .order("sort_order", { ascending: false });
+function writeCache(data){
 
-  if (error) {
-    console.error(error);
-    notify("動画データの読み込みに失敗しました");
-    return;
+  try{
+    localStorage.setItem(
+      CACHE_KEY,
+      JSON.stringify({
+        savedAt:Date.now(),
+        data:data
+      })
+    );
+  }catch(e){
+    console.warn("キャッシュの保存を省略しました");
+  }
+}
+
+/* タグ・出演者の集計をデータ更新時だけ実行 */
+
+function buildFilterIndexes(){
+
+  const tagMap=new Map();
+  const actressMap=new Map();
+
+  videos.forEach(v=>{
+
+    v.tags.forEach(t=>{
+      tagMap.set(t,(tagMap.get(t)||0)+1);
+    });
+
+    v.actresses.forEach(t=>{
+      actressMap.set(t,(actressMap.get(t)||0)+1);
+    });
+  });
+
+  allTags=[...tagMap.entries()].sort(
+    (a,b)=>a[0].localeCompare(b[0],"ja")
+  );
+
+  allActresses=[...actressMap.entries()].sort(
+    (a,b)=>a[0].localeCompare(b[0],"ja")
+  );
+}
+
+function applyVideoData(data){
+
+  const signature=JSON.stringify(data);
+
+  if(dataReady && signature===rawDataSignature){
+    return false;
   }
 
-  videos = (data || []).map(normaliseVideo);
+  rawDataSignature=signature;
 
-  render();
+  videos=data.map(normaliseVideo);
 
-  const params = new URLSearchParams(window.location.search);
-  const requestedVideoId = params.get("video");
-
-  if (requestedVideoId) {
-    const video = videos.find(v => String(v.id) === requestedVideoId);
-
-    if (video) {
-      showVideoPage(video, false, true);
-    } else {
-      showListingPage(false);
-      notify("指定された動画が見つかりませんでした");
+  videos.forEach(v=>{
+    if(confirmedViews.has(v.id)){
+      v.views=Math.max(
+        v.views,
+        confirmedViews.get(v.id)
+      );
     }
-  } else {
+  });
+
+  videoMap=new Map(
+    videos.map(v=>[v.id,v])
+  );
+
+  thumbnailCache.clear();
+  cardCache.clear();
+
+  buildFilterIndexes();
+
+  listingDirty=true;
+  dataReady=true;
+
+  return true;
+}
+
+/* Supabaseから直接データを取得
+   一覧表示時にSDKの読み込み完了を待たない */
+
+async function fetchVideoData(){
+
+  const url=new URL(
+    SUPABASE_URL+"/rest/v1/videos"
+  );
+
+  url.searchParams.set("select",VIDEO_COLUMNS);
+  url.searchParams.set("order","sort_order.desc");
+
+  const response=await fetch(url.href,{
+    method:"GET",
+    headers:{
+      "apikey":SUPABASE_PUBLISHABLE_KEY,
+      "Accept":"application/json"
+    },
+    cache:"no-store"
+  });
+
+  if(!response.ok){
+    throw new Error(
+      "Supabase HTTP "+response.status
+    );
+  }
+
+  const data=await response.json();
+
+  if(!Array.isArray(data)){
+    throw new Error("動画データの形式が正しくありません");
+  }
+
+  return data;
+}
+
+function requestedVideoId(){
+  return new URLSearchParams(
+    window.location.search
+  ).get("video");
+}
+
+function showCurrentRoute(countView,finalResult){
+
+  const id=requestedVideoId();
+
+  if(id){
+
+    const video=videoMap.get(String(id));
+
+    if(video){
+      showVideoPage(video,false,countView);
+      return;
+    }
+
+    if(!finalResult){
+      return;
+    }
+
+    showListingPage(false);
+
+    notify("指定された動画が見つかりませんでした");
+
+  }else{
     showListingPage(false);
   }
 }
 
-function getAllTags() {
-  const m = new Map();
+async function loadVideos(){
 
-  videos.forEach(v => {
-    v.tags.forEach(t => {
-      m.set(t, (m.get(t) || 0) + 1);
-    });
-  });
+  const cached=readCache();
 
-  return [...m.entries()].sort((a,b) => a[0].localeCompare(b[0], "ja"));
-}
+  if(cached){
+    applyVideoData(cached);
+    showCurrentRoute(true,false);
+  }
 
-function getAllActresses() {
-  const m = new Map();
+  try{
 
-  videos.forEach(v => {
-    v.actresses.forEach(t => {
-      m.set(t, (m.get(t) || 0) + 1);
-    });
-  });
+    const data=await fetchVideoData();
 
-  return [...m.entries()].sort((a,b) => a[0].localeCompare(b[0], "ja"));
-}
+    const changed=applyVideoData(data);
 
-function renderTags() {
-  const tags = getAllTags();
-  const list = $("tagList");
-  const q = $("tagSearchInput").value.trim().toLocaleLowerCase();
+    writeCache(data);
 
-  list.innerHTML = "";
+    const id=requestedVideoId();
 
-  const all = document.createElement("button");
-  all.className = "tag-chip" + (!activeTag ? " active" : "");
-  all.textContent = "すべて";
+    if(
+      changed ||
+      !cached ||
+      (id && currentPageMode!=="video")
+    ){
+      showCurrentRoute(true,true);
+    }
 
-  all.onclick = () => {
-    activeTag = "";
-    render();
-  };
+  }catch(error){
 
-  list.appendChild(all);
+    console.error(error);
 
-  const visible = tags.filter(([t]) =>
-    t.toLocaleLowerCase().includes(q)
-  );
+    if(!dataReady){
 
-  visible.forEach(([tag,count]) => {
-    const b = document.createElement("button");
+      $("videoGridTop").replaceChildren();
+      $("videoGridBottom").replaceChildren();
 
-    b.className = "tag-chip" + (activeTag === tag ? " active" : "");
-    b.innerHTML = `${escapeHTML(tag)} <span class="count">${count}</span>`;
+      $("resultCount").textContent=
+        "読み込みに失敗しました";
 
-    b.onclick = () => {
-      activeTag = activeTag === tag ? "" : tag;
-      render();
-    };
+      notify("動画データの読み込みに失敗しました");
 
-    list.appendChild(b);
-  });
+    }else{
 
-  if (!visible.length) {
-    const e = document.createElement("span");
-    e.textContent = tags.length
-      ? "一致するタグがありません。"
-      : "まだタグはありません。";
+      showCurrentRoute(true,true);
 
-    list.appendChild(e);
+      notify("最新データを取得できませんでした");
+    }
   }
 }
 
-function renderActresses() {
-  const names = getAllActresses();
-  const list = $("actressList");
-  const q = $("actressSearchInput").value.trim().toLocaleLowerCase();
+/* 検索・フィルター */
 
-  list.innerHTML = "";
+function renderFilterList(
+  listId,
+  inputId,
+  entries,
+  className,
+  activeValue,
+  onSelect,
+  emptyMessage,
+  missingMessage
+){
 
-  const all = document.createElement("button");
-  all.className = "actress-chip" + (!activeActress ? " active" : "");
-  all.textContent = "すべて";
+  const list=$(listId);
 
-  all.onclick = () => {
-    activeActress = "";
-    render();
-  };
+  const q=$(inputId).value
+    .trim()
+    .toLocaleLowerCase();
 
-  list.appendChild(all);
+  const fragment=document.createDocumentFragment();
 
-  const visible = names.filter(([n]) =>
-    n.toLocaleLowerCase().includes(q)
-  );
+  const all=document.createElement("button");
 
-  visible.forEach(([name,count]) => {
-    const b = document.createElement("button");
+  all.className=className+
+    (!activeValue ? " active" : "");
 
-    b.className = "actress-chip" + (activeActress === name ? " active" : "");
-    b.innerHTML = `${escapeHTML(name)} <span class="count">${count}</span>`;
+  all.textContent="すべて";
 
-    b.onclick = () => {
-      activeActress = activeActress === name ? "" : name;
-      render();
+  all.onclick=()=>onSelect("");
+
+  fragment.appendChild(all);
+
+  let count=0;
+
+  entries.forEach(([name,total])=>{
+
+    if(!name.toLocaleLowerCase().includes(q)){
+      return;
+    }
+
+    count++;
+
+    const b=document.createElement("button");
+
+    b.className=className+
+      (activeValue===name ? " active" : "");
+
+    b.appendChild(
+      document.createTextNode(name+" ")
+    );
+
+    const number=document.createElement("span");
+
+    number.className="count";
+    number.textContent=String(total);
+
+    b.appendChild(number);
+
+    b.onclick=()=>{
+      onSelect(activeValue===name ? "" : name);
     };
 
-    list.appendChild(b);
+    fragment.appendChild(b);
   });
 
-  if (!visible.length) {
-    const e = document.createElement("span");
-    e.textContent = names.length
-      ? "一致する出演女優がいません。"
-      : "まだ出演女優は登録されていません。";
+  if(!count){
 
-    list.appendChild(e);
+    const e=document.createElement("span");
+
+    e.textContent=entries.length
+      ? missingMessage
+      : emptyMessage;
+
+    fragment.appendChild(e);
   }
+
+  list.replaceChildren(fragment);
 }
 
-function getFilteredVideos() {
-  const q = $("searchInput").value.trim().toLocaleLowerCase();
+function renderTags(){
 
-  let list = videos.filter(v => {
-    if (activeTag && !v.tags.includes(activeTag)) return false;
-    if (activeActress && !v.actresses.includes(activeActress)) return false;
+  renderFilterList(
+    "tagList",
+    "tagSearchInput",
+    allTags,
+    "tag-chip",
+    activeTag,
+    value=>{
+      activeTag=value;
+      renderTags();
+      renderGrid();
+    },
+    "まだタグはありません。",
+    "一致するタグがありません。"
+  );
+}
 
-    if (
-      q &&
-      ![
-        v.title,
-        v.description,
-        v.url,
-        ...v.tags,
-        ...v.actresses
-      ].join(" ").toLocaleLowerCase().includes(q)
-    ) {
+function renderActresses(){
+
+  renderFilterList(
+    "actressList",
+    "actressSearchInput",
+    allActresses,
+    "actress-chip",
+    activeActress,
+    value=>{
+      activeActress=value;
+      renderActresses();
+      renderGrid();
+    },
+    "まだ出演女優は登録されていません。",
+    "一致する出演女優がいません。"
+  );
+}
+
+function getFilteredVideos(){
+
+  const q=$("searchInput").value
+    .trim()
+    .toLocaleLowerCase();
+
+  const list=videos.filter(v=>{
+
+    if(activeTag && !v.tags.includes(activeTag)){
+      return false;
+    }
+
+    if(
+      activeActress &&
+      !v.actresses.includes(activeActress)
+    ){
+      return false;
+    }
+
+    if(q && !v.searchText.includes(q)){
       return false;
     }
 
     return true;
   });
 
-  const sort = $("sortSelect").value;
+  const sort=$("sortSelect").value;
 
-  if (sort === "newest") {
-    list.sort((a,b) => b.createdAt - a.createdAt);
+  if(sort==="newest"){
+    list.sort((a,b)=>b.createdAt-a.createdAt);
   }
 
-  if (sort === "oldest") {
-    list.sort((a,b) => a.createdAt - b.createdAt);
+  if(sort==="oldest"){
+    list.sort((a,b)=>a.createdAt-b.createdAt);
   }
 
-  if (sort === "title") {
-    list.sort((a,b) => a.title.localeCompare(b.title, "ja"));
+  if(sort==="title"){
+    list.sort((a,b)=>a.title.localeCompare(b.title,"ja"));
   }
 
-  if (sort === "popular") {
-    list.sort((a,b) =>
-      (b.views || 0) - (a.views || 0) ||
-      b.createdAt - a.createdAt
+  if(sort==="popular"){
+    list.sort((a,b)=>
+      (b.views||0)-(a.views||0) ||
+      b.createdAt-a.createdAt
     );
   }
 
   return list;
 }
 
-function getYouTubeId(url) {
-  try {
-    const p = new URL(url);
-    const h = p.hostname.replace(/^www\./, "");
+/* サムネイル生成 */
 
-    if (h === "youtu.be") {
-      return p.pathname.split("/").filter(Boolean)[0] || "";
-    }
+function createPlaceholder(className){
 
-    if (
-      h.endsWith("youtube.com") ||
-      h.endsWith("youtube-nocookie.com")
-    ) {
-      if (p.searchParams.get("v")) {
-        return p.searchParams.get("v");
-      }
+  const ph=document.createElement("div");
 
-      const a = p.pathname.split("/").filter(Boolean);
+  ph.className=className;
+  ph.textContent="▶";
 
-      if (["embed","shorts","live","v"].includes(a[0])) {
-        return a[1] || "";
-      }
-    }
-  } catch(e) {}
-
-  return "";
+  return ph;
 }
 
-function getThumbnail(v) {
-  const stored = resolveThumbnail(v.thumbnail);
+function createThumbnail(
+  video,
+  detail=false,
+  priority=false
+){
 
-  if (stored) return stored;
+  const src=getThumbnail(video);
 
-  const id = getYouTubeId(v.url);
+  const placeholderClass=detail
+    ? "detail-no-thumbnail"
+    : "thumb-placeholder";
 
-  return id
-    ? `https://img.youtube.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`
-    : "";
-}
-
-function createVideoCard(v) {
-  const card = document.createElement("article");
-  card.className = "video-card";
-
-  const pageUrl = getVideoPageUrl(v.id);
-
-  const wrap = document.createElement("div");
-  wrap.className = "thumb-wrap";
-
-  const link = document.createElement("a");
-  link.href = pageUrl;
-  link.setAttribute("aria-label", v.title);
-  link.style.display = "block";
-  link.style.width = "100%";
-  link.style.height = "100%";
-
-  const src = getThumbnail(v);
-
-  if (src) {
-    const img = document.createElement("img");
-
-    img.className = "thumbnail";
-    img.src = src;
-    img.alt = v.title;
-    img.loading = "lazy";
-
-    img.onerror = () => {
-      img.remove();
-
-      const ph = document.createElement("div");
-      ph.className = "thumb-placeholder";
-      ph.textContent = "▶";
-
-      link.appendChild(ph);
-    };
-
-    link.appendChild(img);
-
-  } else {
-    const ph = document.createElement("div");
-
-    ph.className = "thumb-placeholder";
-    ph.textContent = "▶";
-
-    link.appendChild(ph);
+  if(!src){
+    return createPlaceholder(placeholderClass);
   }
 
-  link.addEventListener("click", e => {
-    if (
-      e.ctrlKey ||
-      e.metaKey ||
-      e.shiftKey ||
-      e.altKey ||
-      e.button !== 0
-    ) return;
+  const img=document.createElement("img");
 
-    e.preventDefault();
-    showVideoPage(v, true, false);
-  });
+  img.className=detail
+    ? "detail-thumbnail"
+    : "thumbnail";
+
+  img.alt=video.title;
+
+  img.loading=(detail || priority)
+    ? "eager"
+    : "lazy";
+
+  img.decoding="async";
+
+  img.fetchPriority=(detail || priority)
+    ? "high"
+    : "auto";
+
+  img.onerror=()=>{
+
+    img.onerror=null;
+
+    if(img.parentNode){
+      img.replaceWith(
+        createPlaceholder(placeholderClass)
+      );
+    }
+  };
+
+  img.src=src;
+
+  return img;
+}
+
+/* カード生成と再利用 */
+
+function createVideoCard(v,index){
+
+  const cached=cardCache.get(v.id);
+
+  if(cached){
+
+    const img=cached.querySelector("img");
+
+    if(img && index<4){
+      img.loading="eager";
+      img.fetchPriority="high";
+    }
+
+    const views=cached.querySelector("[data-views-for]");
+
+    if(views){
+      views.textContent=`閲覧 ${v.views||0}回`;
+    }
+
+    return cached;
+  }
+
+  const card=document.createElement("article");
+
+  card.className="video-card";
+  card.dataset.videoId=v.id;
+
+  const pageUrl=getVideoPageUrl(v.id);
+
+  const wrap=document.createElement("div");
+  wrap.className="thumb-wrap";
+
+  const link=document.createElement("a");
+
+  link.href=pageUrl;
+  link.dataset.videoLink=v.id;
+
+  link.setAttribute("aria-label",v.title);
+
+  link.style.display="block";
+  link.style.width="100%";
+  link.style.height="100%";
+
+  link.appendChild(
+    createThumbnail(v,false,index<4)
+  );
 
   wrap.appendChild(link);
 
-  const info = document.createElement("div");
-  info.className = "video-info";
+  const info=document.createElement("div");
+  info.className="video-info";
 
-  const title = document.createElement("h3");
-  title.className = "video-title";
+  const title=document.createElement("h3");
+  title.className="video-title";
 
-  const titleLink = document.createElement("a");
-  titleLink.href = pageUrl;
-  titleLink.textContent = v.title;
-  titleLink.style.color = "inherit";
-  titleLink.style.textDecoration = "none";
+  const titleLink=document.createElement("a");
 
-  titleLink.addEventListener("click", e => {
-    if (
-      e.ctrlKey ||
-      e.metaKey ||
-      e.shiftKey ||
-      e.altKey ||
-      e.button !== 0
-    ) return;
-
-    e.preventDefault();
-    showVideoPage(v, true, false);
-  });
+  titleLink.href=pageUrl;
+  titleLink.dataset.videoLink=v.id;
+  titleLink.textContent=v.title;
+  titleLink.style.color="inherit";
+  titleLink.style.textDecoration="none";
 
   title.appendChild(titleLink);
 
-  const meta = document.createElement("div");
-  meta.className = "video-meta";
+  const meta=document.createElement("div");
+  meta.className="video-meta";
 
-  const date = document.createElement("span");
-  date.textContent = new Date(v.createdAt).toLocaleDateString("ja-JP");
+  const date=document.createElement("span");
+  date.textContent=v.dateText;
 
-  const views = document.createElement("span");
-  views.textContent = `閲覧 ${v.views || 0}回`;
-  views.dataset.viewsFor = String(v.id);
+  const views=document.createElement("span");
 
-  meta.append(date, views);
-  info.append(title, meta);
+  views.textContent=`閲覧 ${v.views||0}回`;
+  views.dataset.viewsFor=v.id;
 
-  card.append(wrap, info);
+  meta.append(date,views);
+  info.append(title,meta);
+  card.append(wrap,info);
+
+  cardCache.set(v.id,card);
 
   return card;
 }
 
-function render() {
-  renderTags();
-  renderActresses();
+function renderGrid(){
 
-  const list = getFilteredVideos();
+  if(!dataReady){
+    return;
+  }
 
-  const gridTop = $("videoGridTop");
-  const gridBottom = $("videoGridBottom");
+  const list=getFilteredVideos();
 
-  gridTop.innerHTML = "";
-  gridBottom.innerHTML = "";
+  const topFragment=document.createDocumentFragment();
+  const bottomFragment=document.createDocumentFragment();
 
-  $("resultCount").textContent =
-    `${list.length}本の動画` +
-    `${activeTag ? " ・タグ：" + activeTag : ""}` +
-    `${activeActress ? " ・出演女優：" + activeActress : ""}`;
+  list.forEach((v,index)=>{
 
-  $("emptyState").classList.toggle("hidden", list.length !== 0);
+    const card=createVideoCard(v,index);
 
-  list.slice(0,4).forEach(v => {
-    gridTop.appendChild(createVideoCard(v));
-  });
-
-  list.slice(4).forEach(v => {
-    gridBottom.appendChild(createVideoCard(v));
-  });
-}
-
-function createFilterButton(text, cls, fn) {
-  const b = document.createElement("button");
-
-  b.className = cls;
-  b.textContent = text;
-  b.onclick = fn;
-
-  return b;
-}
-
-function updateViewDisplays(video) {
-  document.querySelectorAll("[data-views-for]").forEach(el => {
-    if (el.dataset.viewsFor === String(video.id)) {
-      el.textContent = `閲覧 ${video.views || 0}回`;
+    if(index<4){
+      topFragment.appendChild(card);
+    }else{
+      bottomFragment.appendChild(card);
     }
   });
 
-  if (
-    currentVideoId !== null &&
-    String(currentVideoId) === String(video.id)
-  ) {
-    $("videoPageMeta").textContent =
-      new Date(video.createdAt).toLocaleDateString("ja-JP") +
-      " ・ 累計閲覧 " + (video.views || 0) + "回";
+  $("videoGridTop").replaceChildren(topFragment);
 
-    $("detailMeta").textContent =
-      new Date(video.createdAt).toLocaleDateString("ja-JP") +
-      " ・ 累計閲覧 " + (video.views || 0) + "回";
+  $("videoGridBottom").replaceChildren(bottomFragment);
+
+  $("resultCount").textContent=
+    `${list.length}本の動画`+
+    `${activeTag ? " ・タグ："+activeTag : ""}`+
+    `${activeActress ? " ・出演女優："+activeActress : ""}`;
+
+  $("emptyState").classList.toggle(
+    "hidden",
+    list.length!==0
+  );
+
+  listingDirty=false;
+}
+
+function render(){
+
+  if(!dataReady) return;
+
+  renderTags();
+  renderActresses();
+  renderGrid();
+}
+
+/* 閲覧数 */
+
+function updateViewDisplays(video){
+
+  const card=cardCache.get(video.id);
+
+  if(card){
+
+    const el=card.querySelector("[data-views-for]");
+
+    if(el){
+      el.textContent=`閲覧 ${video.views||0}回`;
+    }
+  }
+
+  if(
+    currentVideoId!==null &&
+    String(currentVideoId)===String(video.id)
+  ){
+
+    const text=
+      video.dateText+
+      " ・ 累計閲覧 "+
+      (video.views||0)+"回";
+
+    $("videoPageMeta").textContent=text;
+    $("detailMeta").textContent=text;
   }
 }
 
-async function incrementVideoViews(video) {
-  const id = String(video.id);
+async function incrementVideoViews(video){
 
-  if (pendingViewUpdates.has(id)) {
+  const id=String(video.id);
+
+  if(pendingViewUpdates.has(id)){
     return pendingViewUpdates.get(id);
   }
 
-  const request = (async () => {
-    const { data, error } = await client.rpc("increment_video_views", {
-      video_id: Number(id)
-    });
+  const request=(async()=>{
 
-    if (error) {
-      console.error("閲覧数の加算に失敗しました:", error);
-      return;
+    try{
+
+      const client=await getClient();
+
+      const {data,error}=await client.rpc(
+        "increment_video_views",
+        {
+          video_id:Number(id)
+        }
+      );
+
+      if(error){
+        throw error;
+      }
+
+      let updatedViews;
+
+      if(
+        typeof data==="number" ||
+        typeof data==="string"
+      ){
+        updatedViews=Number(data);
+
+      }else if(Array.isArray(data) && data.length){
+
+        updatedViews=Number(
+          data[0]?.views ?? data[0]
+        );
+
+      }else if(data && typeof data==="object"){
+
+        updatedViews=Number(
+          data.views ?? data.increment_video_views
+        );
+      }
+
+      if(!Number.isFinite(updatedViews)){
+        throw new Error("閲覧数を取得できませんでした");
+      }
+
+      confirmedViews.set(id,updatedViews);
+
+      video.views=updatedViews;
+
+      const current=videoMap.get(id);
+
+      if(current){
+        current.views=updatedViews;
+      }
+
+      updateViewDisplays(current || video);
+
+      if($("sortSelect").value==="popular"){
+
+        if(currentPageMode==="listing"){
+          renderGrid();
+        }else{
+          listingDirty=true;
+        }
+      }
+
+      return updatedViews;
+
+    }catch(error){
+
+      console.error(
+        "閲覧数の加算に失敗しました:",
+        error
+      );
+
+      countedVideoIds.delete(id);
     }
 
-    let updatedViews;
-
-    if (typeof data === "number" || typeof data === "string") {
-      updatedViews = Number(data);
-
-    } else if (Array.isArray(data) && data.length) {
-      updatedViews = Number(data[0]?.views ?? data[0]);
-
-    } else if (data && typeof data === "object") {
-      updatedViews = Number(data.views ?? data.increment_video_views);
-    }
-
-    if (!Number.isFinite(updatedViews)) {
-      console.error("RPCの戻り値から閲覧数を取得できません:", data);
-      return;
-    }
-
-    video.views = updatedViews;
-    updateViewDisplays(video);
-
-    if ($("sortSelect").value === "popular") {
-      render();
-    }
-
-    return updatedViews;
   })();
 
-  pendingViewUpdates.set(id, request);
+  pendingViewUpdates.set(id,request);
 
-  try {
+  try{
     return await request;
-  } finally {
+  }finally{
     pendingViewUpdates.delete(id);
   }
 }
 
-function addVideoTags(container, items, className) {
-  container.innerHTML = "";
+function createFilterButton(text,cls,fn){
 
-  if (!items.length) {
-    container.textContent = "登録されていません。";
+  const b=document.createElement("button");
+
+  b.className=cls;
+  b.textContent=text;
+  b.onclick=fn;
+
+  return b;
+}
+
+function addVideoTags(container,items,className){
+
+  if(!items.length){
+    container.textContent="登録されていません。";
     return;
   }
 
-  items.forEach(item => {
-    const button = createFilterButton(item, className, () => {
-      if (className === "tag-chip") {
-        activeTag = item;
-      } else {
-        activeActress = item;
+  const fragment=document.createDocumentFragment();
+
+  items.forEach(item=>{
+
+    const button=createFilterButton(
+      item,
+      className,
+      ()=>{
+
+        if(className==="tag-chip"){
+          activeTag=item;
+        }else{
+          activeActress=item;
+        }
+
+        listingDirty=true;
+
+        showListingPage(true);
+
+        window.scrollTo({
+          top:0,
+          behavior:"smooth"
+        });
       }
+    );
 
-      showListingPage(true);
-      render();
-
-      window.scrollTo({top:0,behavior:"smooth"});
-    });
-
-    container.appendChild(button);
+    fragment.appendChild(button);
   });
+
+  container.replaceChildren(fragment);
 }
 
-function showVideoPage(video, pushHistory, countView) {
-  if (!video) return;
+/* 個別ページ */
 
-  currentVideoId = video.id;
-  currentPageMode = "video";
+function showVideoPage(video,pushHistory,countView){
 
-  if (pushHistory) {
+  if(!video) return;
+
+  const samePage=
+    currentPageMode==="video" &&
+    String(currentVideoId)===String(video.id);
+
+  currentVideoId=video.id;
+  currentPageMode="video";
+
+  if(pushHistory){
+
     history.pushState(
-      {page:"video",videoId:String(video.id)},
+      {
+        page:"video",
+        videoId:String(video.id)
+      },
       "",
       getVideoPageUrl(video.id)
     );
@@ -1589,76 +2171,88 @@ function showVideoPage(video, pushHistory, countView) {
   $("videoPage").classList.remove("hidden");
   $("headerSearchArea").classList.add("hidden");
 
-  $("videoPageTitle").textContent = video.title;
+  $("videoPageTitle").textContent=video.title;
 
-  $("videoPageMeta").textContent =
-    new Date(video.createdAt).toLocaleDateString("ja-JP") +
-    " ・ 累計閲覧 " + (video.views || 0) + "回";
+  $("videoPageMeta").textContent=
+    video.dateText+
+    " ・ 累計閲覧 "+
+    (video.views||0)+"回";
 
-  $("videoPageDescription").textContent =
+  $("videoPageDescription").textContent=
     video.description || "説明はありません。";
 
-  const thumbnailArea = $("videoPageThumbnail");
-  thumbnailArea.innerHTML = "";
+  const thumbnailArea=$("videoPageThumbnail");
 
-  const thumbnail = getThumbnail(video);
+  const thumbnailKey=JSON.stringify([
+    video.id,
+    getThumbnail(video),
+    video.title
+  ]);
 
-  if (thumbnail) {
-    const img = document.createElement("img");
+  if(thumbnailArea.dataset.thumbnailKey!==thumbnailKey){
 
-    img.className = "detail-thumbnail";
-    img.src = thumbnail;
-    img.alt = video.title;
-    img.loading = "eager";
+    thumbnailArea.replaceChildren(
+      createThumbnail(video,true,true)
+    );
 
-    img.onerror = () => {
-      img.remove();
-
-      const placeholder = document.createElement("div");
-      placeholder.className = "detail-no-thumbnail";
-      placeholder.textContent = "▶";
-
-      thumbnailArea.appendChild(placeholder);
-    };
-
-    thumbnailArea.appendChild(img);
-
-  } else {
-    const placeholder = document.createElement("div");
-    placeholder.className = "detail-no-thumbnail";
-    placeholder.textContent = "▶";
-
-    thumbnailArea.appendChild(placeholder);
+    thumbnailArea.dataset.thumbnailKey=thumbnailKey;
   }
 
-  addVideoTags($("videoPageTags"), video.tags, "tag-chip");
-  addVideoTags($("videoPageActresses"), video.actresses, "actress-chip");
+  addVideoTags(
+    $("videoPageTags"),
+    video.tags,
+    "tag-chip"
+  );
 
-  const openButton = $("videoPageOpenButton");
+  addVideoTags(
+    $("videoPageActresses"),
+    video.actresses,
+    "actress-chip"
+  );
 
-  if (isSafeHttpUrl(video.url)) {
-    openButton.href = video.url;
+  const openButton=$("videoPageOpenButton");
+
+  if(isSafeHttpUrl(video.url)){
+
+    openButton.href=video.url;
     openButton.classList.remove("hidden");
-  } else {
-    openButton.href = "#";
+
+  }else{
+
+    openButton.href="#";
     openButton.classList.add("hidden");
   }
 
   updateMetaForVideo(video);
 
-  if (countView && !countedVideoIds.has(String(video.id))) {
+  if(
+    countView &&
+    !countedVideoIds.has(String(video.id))
+  ){
+
     countedVideoIds.add(String(video.id));
+
     incrementVideoViews(video);
   }
 
-  window.scrollTo({top:0,behavior:"instant"});
+  if(!samePage || pushHistory){
+
+    window.scrollTo({
+      top:0,
+      behavior:"instant"
+    });
+  }
 }
 
-function showListingPage(pushHistory) {
-  currentPageMode = "listing";
-  currentVideoId = null;
+function showListingPage(pushHistory){
 
-  if (pushHistory) {
+  const wasVideo=currentPageMode==="video";
+
+  currentPageMode="listing";
+  currentVideoId=null;
+
+  if(pushHistory){
+
     history.pushState(
       {page:"listing"},
       "",
@@ -1674,166 +2268,219 @@ function showListingPage(pushHistory) {
 
   updateMetaForHome();
 
-  window.scrollTo({top:0,behavior:"instant"});
-}
-
-function openDetail(id) {
-  const v = videos.find(x => String(x.id) === String(id));
-
-  if (!v) return;
-
-  currentVideoId = v.id;
-
-  $("detailTitle").textContent = v.title;
-
-  $("detailMeta").textContent =
-    new Date(v.createdAt).toLocaleDateString("ja-JP") +
-    " ・ 累計閲覧 " + (v.views || 0) + "回";
-
-  $("detailDescription").textContent =
-    v.description || "説明はありません。";
-
-  const area = $("detailThumbnailArea");
-  area.innerHTML = "";
-
-  const src = getThumbnail(v);
-
-  if (src) {
-    const img = document.createElement("img");
-
-    img.className = "detail-thumbnail";
-    img.src = src;
-    img.alt = v.title;
-
-    img.onerror = () => {
-      img.remove();
-
-      const ph = document.createElement("div");
-      ph.className = "detail-no-thumbnail";
-      ph.textContent = "▶";
-
-      area.appendChild(ph);
-    };
-
-    area.appendChild(img);
-
-  } else {
-    const ph = document.createElement("div");
-
-    ph.className = "detail-no-thumbnail";
-    ph.textContent = "▶";
-
-    area.appendChild(ph);
+  if(listingDirty){
+    render();
   }
 
-  addVideoTags($("detailTags"), v.tags, "tag-chip");
-  addVideoTags($("detailActresses"), v.actresses, "actress-chip");
+  if(wasVideo || pushHistory){
 
-  $("detailOpenButton").onclick = () => {
-    if (isSafeHttpUrl(v.url)) {
+    window.scrollTo({
+      top:0,
+      behavior:"instant"
+    });
+  }
+}
+
+/* 詳細モーダル */
+
+function openDetail(id){
+
+  const v=videoMap.get(String(id));
+
+  if(!v) return;
+
+  currentVideoId=v.id;
+
+  $("detailTitle").textContent=v.title;
+
+  $("detailMeta").textContent=
+    v.dateText+
+    " ・ 累計閲覧 "+
+    (v.views||0)+"回";
+
+  $("detailDescription").textContent=
+    v.description || "説明はありません。";
+
+  $("detailThumbnailArea").replaceChildren(
+    createThumbnail(v,true,true)
+  );
+
+  addVideoTags(
+    $("detailTags"),
+    v.tags,
+    "tag-chip"
+  );
+
+  addVideoTags(
+    $("detailActresses"),
+    v.actresses,
+    "actress-chip"
+  );
+
+  $("detailOpenButton").onclick=()=>{
+
+    if(isSafeHttpUrl(v.url)){
       window.location.assign(v.url);
-    } else {
+    }else{
       notify("登録された動画URLを確認してください");
     }
   };
 
-  $("detailPageButton").onclick = () => {
+  $("detailPageButton").onclick=()=>{
+
     hideModal("detailModal");
-    showVideoPage(v, true, true);
+
+    showVideoPage(v,true,true);
   };
 
-  $("detailBackButton").onclick = () => {
+  $("detailBackButton").onclick=()=>{
     hideModal("detailModal");
   };
 
   showModal("detailModal");
 }
 
-function showModal(id) {
+function showModal(id){
   $(id).classList.remove("hidden");
 }
 
-function hideModal(id) {
+function hideModal(id){
   $(id).classList.add("hidden");
 }
 
-$("videoPageBack").addEventListener("click", e => {
+/* イベント処理 */
+
+function handleVideoLink(e){
+
+  const link=e.target.closest("a[data-video-link]");
+
+  if(!link) return;
+
+  if(
+    e.ctrlKey ||
+    e.metaKey ||
+    e.shiftKey ||
+    e.altKey ||
+    e.button!==0
+  ){
+    return;
+  }
+
+  const video=videoMap.get(
+    String(link.dataset.videoLink)
+  );
+
+  if(!video) return;
+
   e.preventDefault();
+
+  showVideoPage(video,true,false);
+}
+
+$("videoGridTop").addEventListener(
+  "click",
+  handleVideoLink
+);
+
+$("videoGridBottom").addEventListener(
+  "click",
+  handleVideoLink
+);
+
+$("videoPageBack").addEventListener("click",e=>{
+
+  e.preventDefault();
+
   showListingPage(true);
 });
 
-$("searchInput").addEventListener("input", render);
-$("tagSearchInput").addEventListener("input", renderTags);
-$("actressSearchInput").addEventListener("input", renderActresses);
-$("sortSelect").addEventListener("change", render);
+$("searchInput").addEventListener(
+  "input",
+  debounce(renderGrid,120)
+);
 
-$("clearFiltersButton").onclick = () => {
-  activeTag = "";
-  activeActress = "";
+$("tagSearchInput").addEventListener(
+  "input",
+  debounce(renderTags,120)
+);
 
-  $("searchInput").value = "";
-  $("tagSearchInput").value = "";
-  $("actressSearchInput").value = "";
-  $("sortSelect").value = "newest";
+$("actressSearchInput").addEventListener(
+  "input",
+  debounce(renderActresses,120)
+);
+
+$("sortSelect").addEventListener(
+  "change",
+  renderGrid
+);
+
+function clearFilters(){
+
+  activeTag="";
+  activeActress="";
+
+  $("searchInput").value="";
+  $("tagSearchInput").value="";
+  $("actressSearchInput").value="";
+  $("sortSelect").value="newest";
+
+  listingDirty=true;
+}
+
+$("clearFiltersButton").onclick=()=>{
+
+  clearFilters();
 
   render();
 };
 
-$("homeLogo").onclick = () => {
-  activeTag = "";
-  activeActress = "";
+$("homeLogo").onclick=()=>{
 
-  $("searchInput").value = "";
-  $("tagSearchInput").value = "";
-  $("actressSearchInput").value = "";
-  $("sortSelect").value = "newest";
+  clearFilters();
 
-  render();
   showListingPage(true);
 };
 
-document.querySelectorAll("[data-close]").forEach(b => {
-  b.onclick = () => hideModal(b.dataset.close);
+document.querySelectorAll("[data-close]").forEach(b=>{
+
+  b.onclick=()=>{
+    hideModal(b.dataset.close);
+  };
 });
 
-document.querySelectorAll(".modal").forEach(m => {
-  m.addEventListener("click", e => {
-    if (e.target === m) {
+document.querySelectorAll(".modal").forEach(m=>{
+
+  m.addEventListener("click",e=>{
+
+    if(e.target===m){
       hideModal(m.id);
     }
   });
 });
 
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    document.querySelectorAll(".modal").forEach(m => {
-      if (!m.classList.contains("hidden")) {
+document.addEventListener("keydown",e=>{
+
+  if(e.key==="Escape"){
+
+    document.querySelectorAll(".modal").forEach(m=>{
+
+      if(!m.classList.contains("hidden")){
         hideModal(m.id);
       }
     });
   }
 });
 
-window.addEventListener("popstate", () => {
-  const params = new URLSearchParams(window.location.search);
-  const requestedId = params.get("video");
+window.addEventListener("popstate",()=>{
 
-  if (requestedId) {
-    const video = videos.find(v => String(v.id) === requestedId);
-
-    if (video) {
-      showVideoPage(video, false, false);
-    } else {
-      showListingPage(false);
-    }
-  } else {
-    showListingPage(false);
+  if(dataReady){
+    showCurrentRoute(false,true);
   }
 });
 
-(async () => {
-  await loadVideos();
-})();
+/* 初期化 */
+
+loadVideos();
 
 })();
 </script>
