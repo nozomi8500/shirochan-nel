@@ -6,7 +6,7 @@
 <meta name="google-site-verification" content="tkH60kNLPcb1HnbdebzQK2uB07ltGAHYL5MNfWearug">
 
 <link rel="preconnect" href="https://wbcjcpnwgthsnwmwimcq.supabase.co" crossorigin>
-<link rel="dns-prefetch" href="//js.wpadmngr.com">
+<link rel="preconnect" href="https://js.wpadmngr.com">
 <link rel="dns-prefetch" href="//img.youtube.com">
 
 <title>素人ちゃんねる</title>
@@ -1247,6 +1247,10 @@ const CACHE_KEY=boot.cacheKey;
 
 const CACHE_TTL=boot.ttl;
 
+/* 広告読み込み開始までの待機時間 */
+
+const AD_LOAD_DELAY=300;
+
 const $=id=>document.getElementById(id);
 
 const dateFormatter=new Intl.DateTimeFormat("ja-JP");
@@ -2185,15 +2189,13 @@ async function loadVideos(){
 
     }else{
 
+      listingDirty=true;
+
       showCurrentRoute(true,true);
 
       notify("最新データを取得できませんでした");
 
     }
-
-  }finally{
-
-    scheduleAds();
 
   }
 
@@ -3758,24 +3760,28 @@ function loadAdScript(){
   const script=document.createElement("script");
 
   script.src=
-
     "https://js.wpadmngr.com/static/adManager.js";
 
   script.async=true;
 
   script.setAttribute(
-
     "data-admpid",
-
     "470506"
-
   );
+
+  script.addEventListener("error",()=>{
+
+    console.warn(
+      "広告スクリプトを読み込めませんでした"
+    );
+
+  },{once:true});
 
   document.body.appendChild(script);
 
 }
 
-/* 初期描画後に広告を読み込む */
+/* 広告と動画データの並行読み込み */
 
 let adScheduled=false;
 
@@ -3785,11 +3791,20 @@ function scheduleAds(){
 
   adScheduled=true;
 
-  afterPaint().then(()=>{
+  /*
+    全動画データの取得完了は待たない。
+    requestIdleCallbackによる待機も行わない。
+    HTML解析完了から約300ms後に
+    広告のネットワーク通信を開始する。
+  */
 
-    idle(loadAdScript,1200);
+  setTimeout(
 
-  });
+    loadAdScript,
+
+    AD_LOAD_DELAY
+
+  );
 
 }
 
@@ -3797,11 +3812,29 @@ function scheduleAds(){
 
 initialiseAdAccessibility();
 
+/* 広告の読み込みを先に予約 */
+
+if(document.readyState==="loading"){
+
+  document.addEventListener(
+
+    "DOMContentLoaded",
+
+    scheduleAds,
+
+    {once:true}
+
+  );
+
+}else{
+
+  scheduleAds();
+
+}
+
+/* Supabaseの通信と一覧描画 */
+
 loadVideos();
-
-/* APIの応答が遅い場合にも広告を読み込む */
-
-setTimeout(scheduleAds,2500);
 
 })();
 
