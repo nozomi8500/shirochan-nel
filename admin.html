@@ -1,233 +1,993 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100b10">
+<meta name="robots" content="noindex,nofollow">
 <title>管理者ページ | 素人ちゃんねる</title>
+
 <style>
 :root{
-  --bg:#100b10;--panel:#1b121b;--panel2:#241724;
-  --pink:#ff4fa3;--pink2:#ff85c2;--text:#fff4fb;
-  --muted:#bba7b7;--border:#3b2639;--danger:#ff5c73
+  --bg:#100b10;
+  --panel:#1b121b;
+  --panel2:#241724;
+  --pink:#ff4fa3;
+  --pink2:#ff85c2;
+  --text:#fff4fb;
+  --muted:#bba7b7;
+  --border:#3b2639;
+  --danger:#ff5c73;
 }
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);background:var(--panel2)}
+
+button{
+  cursor:pointer;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:11px 14px;
+  color:var(--text);
+  background:var(--panel2);
+}
+
 button:hover{border-color:var(--pink)}
-button:disabled{opacity:.5;cursor:not-allowed}
-button.primary{background:var(--pink);border-color:var(--pink);color:#240b1a;font-weight:800}
-button.danger{background:#4b1727;border-color:#76243c;color:white}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+button.primary{
+  background:var(--pink);
+  border-color:var(--pink);
+  color:#240b1a;
+  font-weight:800;
+}
+
+button.danger{
+  background:#4b1727;
+  border-color:#76243c;
+  color:white;
+}
+
 button.ghost{background:transparent}
-input,textarea,select{display:block;width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#120d13;color:var(--text);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--pink)}
-textarea{min-height:90px;resize:vertical}
+
+input,textarea,select{
+  display:block;
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#120d13;
+  color:var(--text);
+  outline:none;
+}
+
+input:focus,textarea:focus,select:focus{
+  border-color:var(--pink);
+}
+
+input[type="checkbox"]{
+  display:inline-block;
+  width:auto;
+  accent-color:var(--pink);
+}
+
+textarea{
+  min-height:90px;
+  resize:vertical;
+}
+
 a{color:var(--pink2)}
-header{position:sticky;top:0;z-index:10;background:rgba(16,11,16,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
-.header-inner{max-width:1100px;margin:auto;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:900;color:var(--pink)}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(16,11,16,.96);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:15px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:900;
+  color:var(--pink);
+}
+
 .logo span{color:white}
-main{max-width:1100px;margin:auto;padding:22px 16px 60px}
-h1{font-size:25px;margin:0 0 8px}
-h2{font-size:19px;margin:0 0 16px}
-.muted{color:var(--muted);font-size:13px;line-height:1.7}
-.panel{padding:20px;margin-bottom:18px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:22px 16px 60px;
+}
+
+h1{
+  font-size:25px;
+  margin:0 0 8px;
+}
+
+h2{
+  font-size:19px;
+  margin:0 0 16px;
+}
+
+.muted{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.panel{
+  padding:20px;
+  margin-bottom:18px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--panel);
+}
+
 .hidden{display:none!important}
+
 .field{margin-bottom:15px}
-.field label{display:block;font-size:13px;color:#e4cddd;margin-bottom:7px}
-.actions,.top-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.status{margin:12px 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere;line-height:1.7}
+
+.field label{
+  display:block;
+  font-size:13px;
+  color:#e4cddd;
+  margin-bottom:7px;
+}
+
+.actions,.top-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:16px;
+}
+
+.status{
+  margin:12px 0;
+  color:var(--muted);
+  font-size:13px;
+  overflow-wrap:anywhere;
+  line-height:1.7;
+}
+
 .status.error{color:#ff8a9a}
 .status.success{color:#8fe0b0}
-.stats{color:var(--muted);font-size:13px;margin-bottom:15px}
-.video-list{display:grid;gap:12px}
-.video-item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px;background:#140e14;border:1px solid var(--border);border-radius:12px;min-width:0}
-.video-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--panel2);border-radius:8px}
-.no-thumb{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--panel2);color:var(--pink);font-size:25px}
-.video-name{font-size:15px;font-weight:750;line-height:1.6;overflow-wrap:anywhere;margin-bottom:6px}
-.video-meta{color:var(--muted);font-size:12px;line-height:1.7;overflow-wrap:anywhere}
-.video-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.preview{display:block;width:100%;max-width:420px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-top:10px}
-footer{padding:24px 15px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--border)}
-#toast{position:fixed;z-index:100;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 18px;border-radius:999px;background:#f8d9eb;color:#260b1b;font-weight:750;text-align:center;box-shadow:0 5px 25px #0008}
+
+.stats{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.video-list{
+  display:grid;
+  gap:12px;
+}
+
+.video-item{
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:14px;
+  padding:12px;
+  background:#140e14;
+  border:1px solid var(--border);
+  border-radius:12px;
+  min-width:0;
+}
+
+.video-thumb{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  background:var(--panel2);
+  border-radius:8px;
+}
+
+.no-thumb{
+  width:100%;
+  aspect-ratio:16/9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:var(--panel2);
+  color:var(--pink);
+  font-size:25px;
+}
+
+.video-name{
+  font-size:15px;
+  font-weight:750;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  margin-bottom:6px;
+}
+
+.video-meta{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.video-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:10px;
+}
+
+.preview{
+  display:block;
+  width:100%;
+  max-width:420px;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+.ai-panel{
+  border-color:#63304c;
+  background:linear-gradient(145deg,#231421,#1b121b);
+}
+
+.ai-heading{color:var(--pink2)}
+
+.ai-button{
+  background:linear-gradient(135deg,#ff4fa3,#ff85c2);
+  border-color:var(--pink);
+  color:#240b1a;
+  font-weight:800;
+}
+
+.ai-stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:16px 0;
+}
+
+.ai-stat{
+  background:#140e14;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 6px;
+  text-align:center;
+}
+
+.ai-stat strong{
+  display:block;
+  font-size:22px;
+  color:var(--pink2);
+  margin-bottom:4px;
+}
+
+.ai-stat span{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.ai-progress{
+  width:100%;
+  height:9px;
+  overflow:hidden;
+  background:#120d13;
+  border-radius:999px;
+  margin-top:15px;
+}
+
+.ai-progress-bar{
+  width:0;
+  height:100%;
+  background:var(--pink);
+  border-radius:999px;
+  transition:width .25s;
+}
+
+.ai-preview-list{
+  display:grid;
+  gap:12px;
+  margin-top:15px;
+}
+
+.ai-preview-item{
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#140e14;
+}
+
+.ai-preview-item textarea{
+  margin-top:10px;
+  min-height:120px;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.ai-preview-item label{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.ai-preview-item input{
+  flex-shrink:0;
+  margin-top:5px;
+}
+
+.description-exists{
+  color:#8fe0b0;
+  font-size:11px;
+  margin-top:5px;
+}
+
+.description-empty{
+  color:#ffb86b;
+  font-size:11px;
+  margin-top:5px;
+}
+
+footer{
+  padding:24px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  border-top:1px solid var(--border);
+}
+
+#toast{
+  position:fixed;
+  z-index:100;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:90%;
+  padding:12px 18px;
+  border-radius:999px;
+  background:#f8d9eb;
+  color:#260b1b;
+  font-weight:750;
+  text-align:center;
+  box-shadow:0 5px 25px #0008;
+}
+
 @media(max-width:560px){
- main{padding:17px 12px 40px}
- .panel{padding:15px}
- .video-item{grid-template-columns:105px minmax(0,1fr);gap:10px;padding:9px}
- .video-name{font-size:13px}
- .video-actions button{padding:8px 10px;font-size:12px}
- .header-inner{padding:12px}
- h1{font-size:22px}
+  main{padding:17px 12px 40px}
+  .panel{padding:15px}
+
+  .video-item{
+    grid-template-columns:105px minmax(0,1fr);
+    gap:10px;
+    padding:9px;
+  }
+
+  .video-name{font-size:13px}
+
+  .video-actions button{
+    padding:8px 10px;
+    font-size:12px;
+  }
+
+  .header-inner{padding:12px}
+  h1{font-size:22px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="header-inner">
     <div class="logo">
       素人<span>ちゃんねる</span>
       <span style="color:#bba7b7;font-size:13px">/ ADMIN</span>
     </div>
+
     <div class="top-actions">
       <a href="./index.html" style="text-decoration:none">
-        <button type="button">公開ページへ ↗</button>
+        公開ページへ ↗
       </a>
-      <button type="button" id="logoutTop" class="danger hidden">ログアウト</button>
+
+      <button
+        type="button"
+        id="logoutTop"
+        class="danger hidden">
+        ログアウト
+      </button>
     </div>
   </div>
 </header>
 
 <main>
+
   <section id="loginSection" class="panel">
     <h1>管理者ログイン</h1>
-    <p class="muted">管理者アカウントでログインしてください。</p>
+
+    <p class="muted">
+      管理者アカウントでログインしてください。
+    </p>
+
     <form id="loginForm">
       <div class="field">
         <label for="email">メールアドレス</label>
-        <input id="email" type="email" autocomplete="username" required>
+        <input
+          id="email"
+          type="email"
+          autocomplete="username"
+          required>
       </div>
+
       <div class="field">
         <label for="password">パスワード</label>
-        <input id="password" type="password" autocomplete="current-password" required>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          required>
       </div>
-      <button id="loginButton" type="submit" class="primary">ログイン</button>
-      <div id="loginStatus" class="status" aria-live="polite"></div>
+
+      <button
+        id="loginButton"
+        type="submit"
+        class="primary">
+        ログイン
+      </button>
+
+      <div
+        id="loginStatus"
+        class="status"
+        aria-live="polite">
+      </div>
     </form>
+
     <div class="actions">
-      <button type="button" id="forgotPasswordButton" class="ghost">パスワードを忘れた場合</button>
+      <button
+        type="button"
+        id="forgotPasswordButton"
+        class="ghost">
+        パスワードを忘れた場合
+      </button>
     </div>
   </section>
 
   <section id="forgotSection" class="panel hidden">
+
     <h1>パスワード再設定</h1>
-    <p class="muted">登録済みのメールアドレスに再設定リンクを送信します。</p>
+
+    <p class="muted">
+      登録済みのメールアドレスに再設定リンクを送信します。
+    </p>
+
     <form id="forgotForm">
+
       <div class="field">
         <label for="resetEmail">メールアドレス</label>
-        <input id="resetEmail" type="email" autocomplete="email" required>
+        <input
+          id="resetEmail"
+          type="email"
+          autocomplete="email"
+          required>
       </div>
-      <button id="sendResetButton" type="submit" class="primary">再設定メールを送信</button>
-      <div id="forgotStatus" class="status" aria-live="polite"></div>
+
+      <button
+        id="sendResetButton"
+        type="submit"
+        class="primary">
+        再設定メールを送信
+      </button>
+
+      <div
+        id="forgotStatus"
+        class="status"
+        aria-live="polite">
+      </div>
+
     </form>
+
     <div class="actions">
-      <button type="button" id="backToLoginButton">ログイン画面に戻る</button>
+      <button type="button" id="backToLoginButton">
+        ログイン画面に戻る
+      </button>
     </div>
+
   </section>
 
   <section id="newPasswordSection" class="panel hidden">
+
     <h1>新しいパスワードを設定</h1>
-    <p class="muted">新しく使用するパスワードを入力してください。</p>
+
+    <p class="muted">
+      新しく使用するパスワードを入力してください。
+    </p>
+
     <form id="newPasswordForm">
+
       <div class="field">
-        <label for="newPassword">新しいパスワード</label>
-        <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
-        <p class="muted">8文字以上で設定してください。</p>
+        <label for="newPassword">
+          新しいパスワード
+        </label>
+
+        <input
+          id="newPassword"
+          type="password"
+          autocomplete="new-password"
+          minlength="8"
+          required>
+
+        <p class="muted">
+          8文字以上で設定してください。
+        </p>
       </div>
+
       <div class="field">
-        <label for="confirmPassword">新しいパスワード（確認）</label>
-        <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <label for="confirmPassword">
+          新しいパスワード（確認）
+        </label>
+
+        <input
+          id="confirmPassword"
+          type="password"
+          autocomplete="new-password"
+          minlength="8"
+          required>
       </div>
-      <button id="updatePasswordButton" type="submit" class="primary">パスワードを更新</button>
-      <div id="newPasswordStatus" class="status" aria-live="polite"></div>
+
+      <button
+        id="updatePasswordButton"
+        type="submit"
+        class="primary">
+        パスワードを更新
+      </button>
+
+      <div
+        id="newPasswordStatus"
+        class="status"
+        aria-live="polite">
+      </div>
+
     </form>
+
   </section>
 
   <section id="adminSection" class="hidden">
+
     <div class="panel">
+
       <h1>管理者ダッシュボード</h1>
+
       <p class="muted">
         動画の追加・編集・削除を管理します。
         変更はSupabaseに保存され、公開ページにも反映されます。
         サムネイル画像はSupabase Storageに保存します。
       </p>
-      <div id="connectionStatus" class="status">接続確認中...</div>
-      <div class="top-actions">
-        <button id="newVideoButton" type="button" class="primary">＋ 新しい動画を追加</button>
-        <button id="reloadButton" type="button">一覧を再読み込み</button>
+
+      <div id="connectionStatus" class="status">
+        接続確認中...
       </div>
+
+      <div class="top-actions">
+
+        <button
+          id="newVideoButton"
+          type="button"
+          class="primary">
+          ＋ 新しい動画を追加
+        </button>
+
+        <button id="reloadButton" type="button">
+          一覧を再読み込み
+        </button>
+
+      </div>
+
     </div>
 
-    <section id="formPanel" class="panel hidden">
-      <h2 id="formTitle">新しい動画を追加</h2>
-      <form id="videoForm">
-        <input id="videoId" type="hidden">
-        <div class="field">
-          <label for="title">動画タイトル *</label>
-          <input id="title" maxlength="300" required>
+    <section class="panel ai-panel">
+
+      <h2 class="ai-heading">
+        ✨ AI説明文生成
+      </h2>
+
+      <p class="muted">
+        タイトルとタグをもとにGeminiで説明文を生成します。
+        説明文が未登録の動画だけが一括生成の対象になります。
+        生成結果を確認してから保存してください。
+      </p>
+
+      <div class="ai-stats">
+
+        <div class="ai-stat">
+          <strong id="aiTotalCount">0</strong>
+          <span>登録済み動画</span>
         </div>
-        <div class="field">
-          <label for="url">動画URL *</label>
-          <input id="url" type="url" placeholder="https://..." required>
+
+        <div class="ai-stat">
+          <strong id="aiCompletedCount">0</strong>
+          <span>説明文あり</span>
         </div>
-        <div class="field">
-          <label for="thumbnailUrl">サムネイル画像URL（任意）</label>
-          <input id="thumbnailUrl" type="url" placeholder="https://...">
-          <p class="muted">画像URLを指定するか、下から画像を選択できます。URLを入力した場合は、そのURLを使用します。</p>
+
+        <div class="ai-stat">
+          <strong id="aiEmptyCount">0</strong>
+          <span>説明文なし</span>
         </div>
-        <div class="field">
-          <label for="thumbnailFile">サムネイル画像を選択</label>
-          <input id="thumbnailFile" type="file" accept="image/*">
-          <img id="thumbnailPreview" class="preview hidden" alt="サムネイルプレビュー">
-          <p class="muted">選択画像は中央基準で16:9にトリミングし、StorageにJPEG画像として保存します。</p>
-          <div id="imageStatus" class="status" aria-live="polite"></div>
+
+      </div>
+
+      <div class="field">
+
+        <label for="aiBatchLimit">
+          1回の生成対象数
+        </label>
+
+        <select id="aiBatchLimit">
+          <option value="5">5本</option>
+          <option value="10" selected>10本</option>
+          <option value="20">20本</option>
+          <option value="50">50本</option>
+          <option value="all">未登録の動画すべて</option>
+        </select>
+
+        <p class="muted">
+          無料枠を考慮して、最初は5〜10本ずつの生成をおすすめします。
+        </p>
+
+      </div>
+
+      <div class="actions">
+
+        <button
+          id="aiBulkButton"
+          class="ai-button"
+          type="button">
+          ✨ 説明文を一括生成
+        </button>
+
+        <button
+          id="aiStopButton"
+          class="danger hidden"
+          type="button">
+          生成を停止
+        </button>
+
+      </div>
+
+      <div id="aiProgressArea" class="hidden">
+
+        <div
+          class="ai-progress"
+          role="progressbar"
+          id="aiProgress"
+          aria-label="AI説明文生成の進捗"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0">
+
+          <div
+            id="aiProgressBar"
+            class="ai-progress-bar">
+          </div>
+
         </div>
-        <div class="field">
-          <label for="tags">タグ</label>
-          <textarea id="tags" placeholder="タグ1, タグ2, タグ3"></textarea>
-          <p class="muted">カンマ・読点・改行で区切って入力できます。余計な引用符や括弧は自動で除去します。</p>
-        </div>
-        <div class="field">
-          <label for="actresses">出演女優</label>
-          <textarea id="actresses" placeholder="名前1, 名前2"></textarea>
-          <p class="muted">複数の名前はカンマ・読点・改行で区切ってください。</p>
-        </div>
-        <div class="field">
-          <label for="description">説明</label>
-          <textarea id="description"></textarea>
-        </div>
+
+        <div id="aiProgressText" class="status"></div>
+
+      </div>
+
+      <div
+        id="aiBulkStatus"
+        class="status"
+        aria-live="polite">
+      </div>
+
+      <div id="aiPreviewArea" class="hidden">
+
+        <h2>生成結果の確認</h2>
+
+        <p class="muted">
+          説明文を確認・編集し、保存する動画にチェックを入れてください。
+          登録済みの説明文は上書きしません。
+        </p>
+
+        <div id="aiPreviewList" class="ai-preview-list"></div>
+
         <div class="actions">
-          <button id="saveButton" type="submit" class="primary">保存する</button>
-          <button id="cancelButton" type="button">キャンセル</button>
+
+          <button
+            id="aiSaveAllButton"
+            class="primary"
+            type="button">
+            選択した説明文を保存
+          </button>
+
+          <button
+            id="aiDiscardButton"
+            type="button">
+            生成結果を破棄
+          </button>
+
         </div>
-        <div id="formStatus" class="status" aria-live="polite"></div>
+
+      </div>
+
+    </section>
+
+    <section id="formPanel" class="panel hidden">
+
+      <h2 id="formTitle">新しい動画を追加</h2>
+
+      <form id="videoForm">
+
+        <input id="videoId" type="hidden">
+
+        <div class="field">
+
+          <label for="title">動画タイトル *</label>
+
+          <input id="title" maxlength="300" required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="url">動画URL *</label>
+
+          <input
+            id="url"
+            type="url"
+            placeholder="https://..."
+            required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="thumbnailUrl">
+            サムネイル画像URL（任意）
+          </label>
+
+          <input
+            id="thumbnailUrl"
+            type="url"
+            placeholder="https://...">
+
+          <p class="muted">
+            画像URLを指定するか、下から画像を選択できます。
+            URLを入力した場合は、そのURLを使用します。
+          </p>
+
+        </div>
+
+        <div class="field">
+
+          <label for="thumbnailFile">
+            サムネイル画像を選択
+          </label>
+
+          <input
+            id="thumbnailFile"
+            type="file"
+            accept="image/*">
+
+          <img
+            id="thumbnailPreview"
+            class="preview hidden"
+            alt="サムネイルプレビュー">
+
+          <p class="muted">
+            選択画像は中央基準で16:9にトリミングし、
+            StorageにJPEG画像として保存します。
+          </p>
+
+          <div
+            id="imageStatus"
+            class="status"
+            aria-live="polite">
+          </div>
+
+        </div>
+
+        <div class="field">
+
+          <label for="tags">タグ</label>
+
+          <textarea
+            id="tags"
+            placeholder="タグ1, タグ2, タグ3"></textarea>
+
+          <p class="muted">
+            カンマ・読点・改行で区切って入力できます。
+            余計な引用符や括弧は自動で除去します。
+          </p>
+
+        </div>
+
+        <div class="field">
+
+          <label for="actresses">出演女優</label>
+
+          <textarea
+            id="actresses"
+            placeholder="名前1, 名前2"></textarea>
+
+          <p class="muted">
+            複数の名前はカンマ・読点・改行で区切ってください。
+          </p>
+
+        </div>
+
+        <div class="field">
+
+          <label for="description">説明</label>
+
+          <textarea
+            id="description"
+            placeholder="動画の説明文を入力"></textarea>
+
+          <div class="actions">
+
+            <button
+              id="aiGenerateButton"
+              class="ai-button"
+              type="button">
+              ✨ AIで説明文を生成
+            </button>
+
+          </div>
+
+          <p class="muted">
+            タイトルとタグから説明文を生成します。
+            生成後は自由に編集できます。
+          </p>
+
+          <div
+            id="aiGenerateStatus"
+            class="status"
+            aria-live="polite">
+          </div>
+
+        </div>
+
+        <div class="actions">
+
+          <button
+            id="saveButton"
+            type="submit"
+            class="primary">
+            保存する
+          </button>
+
+          <button id="cancelButton" type="button">
+            キャンセル
+          </button>
+
+        </div>
+
+        <div
+          id="formStatus"
+          class="status"
+          aria-live="polite">
+        </div>
+
       </form>
+
     </section>
 
     <section class="panel">
+
       <h2>登録済み動画</h2>
-      <div id="videoCount" class="stats">読み込み中...</div>
+
+      <div class="field">
+
+        <label for="adminSearchInput">
+          登録済み動画を検索
+        </label>
+
+        <input
+          id="adminSearchInput"
+          type="search"
+          placeholder="タイトル・タグ・出演者で検索">
+
+      </div>
+
+      <div class="field">
+
+        <label for="descriptionFilter">
+          説明文の登録状況
+        </label>
+
+        <select id="descriptionFilter">
+          <option value="all">すべての動画</option>
+          <option value="empty">説明文なし</option>
+          <option value="completed">説明文あり</option>
+        </select>
+
+      </div>
+
+      <div id="videoCount" class="stats">
+        読み込み中...
+      </div>
+
       <div id="videoList" class="video-list"></div>
+
     </section>
+
   </section>
+
 </main>
 
-<footer>素人ちゃんねる 管理者ページ</footer>
-<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+<footer>
+  素人ちゃんねる 管理者ページ
+</footer>
+
+<div
+  id="toast"
+  class="hidden"
+  role="status"
+  aria-live="polite">
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 (function(){
 "use strict";
 
-const SUPABASE_URL="https://wbcjcpnwgthsnwmwimcq.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_wI35EBfLjmNSWSfoSdOTOg_yakM_OdI";
-const ADMIN_UID="e015cf9d-9599-4096-918c-ec4e820d3b00";
+const SUPABASE_URL=
+  "https://wbcjcpnwgthsnwmwimcq.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY=
+  "sb_publishable_wI35EBfLjmNSWSfoSdOTOg_yakM_OdI";
+
+const ADMIN_UID=
+  "e015cf9d-9599-4096-918c-ec4e820d3b00";
+
 const STORAGE_BUCKET="thumbnails";
+
+const AI_ENDPOINT=
+  "/.netlify/functions/generate-description";
+
+const AI_INTERVAL=3000;
 
 const $=id=>document.getElementById(id);
 
 if(!window.supabase){
-  $("loginStatus").textContent="Supabaseライブラリを読み込めません。通信状態を確認してください。";
+
+  $("loginStatus").textContent=
+    "Supabaseライブラリを読み込めません。通信状態を確認してください。";
+
   $("loginStatus").className="status error";
+
   return;
 }
 
-/*
- * ログイン状態をブラウザに保存しない設定。
- * 管理画面を新しく開いたときは、ログイン画面から開始する。
- */
 const client=window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY,
@@ -248,40 +1008,78 @@ let toastTimer=null;
 let recoveryMode=false;
 let authReady=false;
 
+let aiRunning=false;
+let aiSaving=false;
+let aiGenerating=false;
+let aiStopRequested=false;
+let aiDrafts=[];
+let aiController=null;
+
+let formVersion=0;
+let formSaving=false;
+let imageProcessing=false;
+let listLoading=false;
+
 function setStatus(id,message,type=""){
+
   const el=$(id);
+
   el.textContent=message;
-  el.className="status"+(type?" "+type:"");
+
+  el.className=
+    "status"+(type?" "+type:"");
 }
 
 function notify(message){
+
   const el=$("toast");
+
   el.textContent=message;
+
   el.classList.remove("hidden");
+
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.classList.add("hidden"),3000);
+
+  toastTimer=setTimeout(()=>{
+    el.classList.add("hidden");
+  },3000);
 }
 
-/*
- * タグ・出演女優の正規化。
- *
- * 対応する入力例：
- * 素人, 女子大生
- * "素人", "女子大生"
- * ["素人","女子大生"]
- * ["素人", "女子大生"]
- * 素人、女子大生
- *
- * 余計な引用符や括弧を除去し、
- * 重複する値も1つにまとめる。
- */
+function safeText(tag,text,className){
+
+  const el=document.createElement(tag);
+
+  if(className){
+    el.className=className;
+  }
+
+  el.textContent=String(text??"");
+
+  return el;
+}
+
+function sleep(ms){
+
+  return new Promise(resolve=>{
+    setTimeout(resolve,ms);
+  });
+}
+
+function hasDescription(video){
+
+  return Boolean(
+    String(video?.description??"").trim()
+  );
+}
+
 function cleanTag(value){
+
   let text=String(value??"").trim();
 
-  // 前後に付いた配列記号・引用符を繰り返し除去
   let previous;
 
   do{
+
     previous=text;
 
     text=text
@@ -295,69 +1093,78 @@ function cleanTag(value){
 }
 
 function parseTags(value){
-  if(value===null||value===undefined||value===""){
+
+  if(
+    value===null||
+    value===undefined||
+    value===""
+  ){
     return [];
   }
 
   if(Array.isArray(value)){
-    const result=value
-      .flatMap(item=>parseTags(item));
 
-    return [...new Set(result)];
+    return [
+      ...new Set(
+        value.flatMap(item=>parseTags(item))
+      )
+    ];
   }
 
   const raw=String(value).trim();
 
-  if(!raw){
-    return [];
-  }
+  if(!raw)return [];
 
-  /*
-   * JSON配列として保存されている場合は
-   * 先にJSONとして解析する。
-   */
   if(raw.startsWith("[")&&raw.endsWith("]")){
+
     try{
+
       const parsed=JSON.parse(raw);
 
       if(Array.isArray(parsed)){
         return parseTags(parsed);
       }
-    }catch(error){
-      // JSONではない配列風の文字列は下の処理で解析
-    }
+
+    }catch(error){}
   }
 
-  return [...new Set(
-    raw
-      .split(/[,\u3001\n\r]+/)
-      .map(cleanTag)
-      .filter(Boolean)
-  )];
+  return [
+    ...new Set(
+      raw
+        .split(/[,\u3001\n\r]+/)
+        .map(cleanTag)
+        .filter(Boolean)
+    )
+  ];
 }
 
 function formatTags(value){
+
   return parseTags(value).join(", ");
 }
 
 function formatDate(value){
-  if(!value)return "日付不明";
-  const date=new Date(value);
-  return Number.isNaN(date.getTime())?"日付不明":date.toLocaleDateString("ja-JP");
-}
 
-function safeText(tag,text,className){
-  const el=document.createElement(tag);
-  if(className)el.className=className;
-  el.textContent=String(text??"");
-  return el;
+  if(!value)return "日付不明";
+
+  const date=new Date(value);
+
+  return Number.isNaN(date.getTime())
+    ?"日付不明"
+    :date.toLocaleDateString("ja-JP");
 }
 
 function isAdminUser(s){
-  return !!s&&!!s.user&&s.user.id===ADMIN_UID;
+
+  return Boolean(
+    s&&
+    s.user&&
+    s.user.id===ADMIN_UID
+  );
 }
 
 function hideAllSections(){
+
   $("loginSection").classList.add("hidden");
   $("forgotSection").classList.add("hidden");
   $("newPasswordSection").classList.add("hidden");
@@ -365,414 +1172,1712 @@ function hideAllSections(){
 }
 
 function showLogin(){
+
   hideAllSections();
+
   $("loginSection").classList.remove("hidden");
+
   $("logoutTop").classList.add("hidden");
 }
 
 function showForgot(){
+
   hideAllSections();
+
   $("forgotSection").classList.remove("hidden");
+
   $("logoutTop").classList.add("hidden");
+
   $("resetEmail").value=$("email").value.trim();
+
   setStatus("forgotStatus","");
 }
 
 function showNewPassword(){
+
   hideAllSections();
+
   $("newPasswordSection").classList.remove("hidden");
+
   $("logoutTop").classList.add("hidden");
 }
 
 function showAdmin(){
+
   hideAllSections();
+
   $("adminSection").classList.remove("hidden");
+
   $("logoutTop").classList.remove("hidden");
 }
 
-function showCurrentState(){
-  if(recoveryMode){
-    showNewPassword();
-  }else if(isAdminUser(session)){
-    showAdmin();
-  }else{
+async function requireAdmin(){
+
+  if(!isAdminUser(session)){
+
     showLogin();
+
+    notify("管理者としてログインしてください");
+
+    return false;
   }
+
+  return true;
+}
+
+function updateControls(){
+
+  const busy=
+    aiRunning||
+    aiSaving||
+    aiGenerating||
+    formSaving||
+    imageProcessing||
+    listLoading;
+
+  $("aiBulkButton").disabled=busy;
+
+  $("aiGenerateButton").disabled=busy;
+
+  $("aiSaveAllButton").disabled=busy;
+
+  $("aiDiscardButton").disabled=busy;
+
+  $("aiBatchLimit").disabled=busy;
+
+  $("reloadButton").disabled=busy;
+
+  $("newVideoButton").disabled=busy;
+
+  $("saveButton").disabled=busy;
+
+  $("cancelButton").disabled=
+    formSaving||aiGenerating||imageProcessing;
+
+  $("logoutTop").disabled=formSaving||aiSaving;
+
+  $("aiStopButton").disabled=aiStopRequested;
+
+  $("videoList")
+    .querySelectorAll("[data-write-action]")
+    .forEach(button=>{
+      button.disabled=busy;
+    });
+
+  $("videoForm")
+    .querySelectorAll("input,textarea")
+    .forEach(input=>{
+      input.disabled=formSaving||aiGenerating;
+    });
+
+  $("aiPreviewList")
+    .querySelectorAll("textarea,input")
+    .forEach(input=>{
+      input.disabled=aiSaving;
+    });
 }
 
 async function login(email,password){
+
   $("loginButton").disabled=true;
-  setStatus("loginStatus","ログインしています...");
+
+  setStatus(
+    "loginStatus",
+    "ログインしています..."
+  );
 
   try{
-    const {data,error}=await client.auth.signInWithPassword({email,password});
+
+    const {data,error}=
+      await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
     if(error)throw error;
 
     if(!isAdminUser(data.session)){
+
       await client.auth.signOut();
+
       session=null;
+
       showLogin();
-      throw new Error("このアカウントは管理者として登録されていません。");
+
+      throw new Error(
+        "このアカウントは管理者として登録されていません。"
+      );
     }
 
     session=data.session;
+
     $("password").value="";
+
     showAdmin();
+
     setStatus("loginStatus","");
+
     notify("管理者としてログインしました");
+
     await loadVideos();
 
   }catch(error){
-    setStatus("loginStatus",error.message||"ログインに失敗しました","error");
+
+    setStatus(
+      "loginStatus",
+      error.message||"ログインに失敗しました",
+      "error"
+    );
+
   }finally{
+
     $("loginButton").disabled=false;
   }
 }
 
-async function requireAdmin(){
-  if(!isAdminUser(session)){
-    showLogin();
-    notify("管理者としてログインしてください");
-    return false;
-  }
-  return true;
-}
+$("forgotPasswordButton")
+  .addEventListener("click",showForgot);
 
-/* パスワード再設定メールを送信 */
-$("forgotPasswordButton").addEventListener("click",showForgot);
-$("backToLoginButton").addEventListener("click",showLogin);
+$("backToLoginButton")
+  .addEventListener("click",showLogin);
 
-$("forgotForm").addEventListener("submit",async event=>{
-  event.preventDefault();
+$("forgotForm").addEventListener(
+  "submit",
+  async event=>{
 
-  const email=$("resetEmail").value.trim();
-  if(!email){
-    setStatus("forgotStatus","メールアドレスを入力してください","error");
-    return;
-  }
+    event.preventDefault();
 
-  $("sendResetButton").disabled=true;
-  setStatus("forgotStatus","再設定メールを送信しています...");
+    const email=$("resetEmail").value.trim();
 
-  try{
-    /*
-     * 現在開いている管理画面を再設定後の戻り先にする。
-     * このURLはSupabaseのRedirect URLsに登録しておく必要がある。
-     */
-    const redirectTo=window.location.href.split("#")[0].split("?")[0];
+    if(!email){
 
-    const {error}=await client.auth.resetPasswordForEmail(email,{
-      redirectTo
-    });
+      setStatus(
+        "forgotStatus",
+        "メールアドレスを入力してください",
+        "error"
+      );
 
-    if(error)throw error;
+      return;
+    }
+
+    $("sendResetButton").disabled=true;
 
     setStatus(
       "forgotStatus",
-      "送信リクエストを受け付けました。メールを確認してください。迷惑メールフォルダも確認してください。",
-      "success"
+      "再設定メールを送信しています..."
     );
 
-  }catch(error){
-    console.error(error);
-    setStatus(
-      "forgotStatus",
-      "メールを送信できませんでした。サイトのURL設定とSupabaseのRedirect URLsを確認してください。",
-      "error"
-    );
-  }finally{
-    $("sendResetButton").disabled=false;
+    try{
+
+      const redirectTo=
+        window.location.href
+          .split("#")[0]
+          .split("?")[0];
+
+      const {error}=
+        await client.auth.resetPasswordForEmail(
+          email,
+          {redirectTo}
+        );
+
+      if(error)throw error;
+
+      setStatus(
+        "forgotStatus",
+        "送信リクエストを受け付けました。メールを確認してください。迷惑メールフォルダも確認してください。",
+        "success"
+      );
+
+    }catch(error){
+
+      console.error(error);
+
+      setStatus(
+        "forgotStatus",
+        "メールを送信できませんでした。SupabaseのRedirect URLsを確認してください。",
+        "error"
+      );
+
+    }finally{
+
+      $("sendResetButton").disabled=false;
+    }
   }
-});
+);
 
-/* メールから戻ってきた後のパスワード更新 */
-$("newPasswordForm").addEventListener("submit",async event=>{
-  event.preventDefault();
+$("newPasswordForm").addEventListener(
+  "submit",
+  async event=>{
 
-  if(!recoveryMode){
+    event.preventDefault();
+
+    if(!recoveryMode){
+
+      setStatus(
+        "newPasswordStatus",
+        "再設定用メールのリンクから、このページを開いてください。",
+        "error"
+      );
+
+      return;
+    }
+
+    const password=$("newPassword").value;
+
+    const confirmPassword=
+      $("confirmPassword").value;
+
+    if(password.length<8){
+
+      setStatus(
+        "newPasswordStatus",
+        "パスワードは8文字以上にしてください。",
+        "error"
+      );
+
+      return;
+    }
+
+    if(password!==confirmPassword){
+
+      setStatus(
+        "newPasswordStatus",
+        "2つのパスワードが一致しません。",
+        "error"
+      );
+
+      return;
+    }
+
+    $("updatePasswordButton").disabled=true;
+
     setStatus(
       "newPasswordStatus",
-      "再設定用メールのリンクから、このページを開いてください。",
-      "error"
-    );
-    return;
-  }
-
-  const password=$("newPassword").value;
-  const confirmPassword=$("confirmPassword").value;
-
-  if(password.length<8){
-    setStatus("newPasswordStatus","パスワードは8文字以上にしてください。","error");
-    return;
-  }
-
-  if(password!==confirmPassword){
-    setStatus("newPasswordStatus","2つのパスワードが一致しません。","error");
-    return;
-  }
-
-  $("updatePasswordButton").disabled=true;
-  setStatus("newPasswordStatus","パスワードを更新しています...");
-
-  try{
-    const {data,error}=await client.auth.updateUser({password});
-    if(error)throw error;
-
-    recoveryMode=false;
-    session=data.session||null;
-    $("newPassword").value="";
-    $("confirmPassword").value="";
-
-    /*
-     * 更新完了後はセッションを破棄し、
-     * 新しいパスワードで改めてログインしてもらう。
-     */
-    await client.auth.signOut();
-    session=null;
-
-    history.replaceState(null,"",window.location.pathname);
-    showLogin();
-
-    setStatus(
-      "loginStatus",
-      "パスワードを更新しました。新しいパスワードでログインしてください。",
-      "success"
+      "パスワードを更新しています..."
     );
 
-  }catch(error){
-    console.error(error);
-    setStatus(
-      "newPasswordStatus",
-      error.message||"パスワードを更新できませんでした。再設定リンクの有効期限を確認してください。",
-      "error"
-    );
-  }finally{
-    $("updatePasswordButton").disabled=false;
-  }
-});
+    try{
 
-/* 動画一覧の読み込み */
+      const {error}=
+        await client.auth.updateUser({password});
+
+      if(error)throw error;
+
+      recoveryMode=false;
+
+      $("newPassword").value="";
+      $("confirmPassword").value="";
+
+      await client.auth.signOut();
+
+      session=null;
+
+      history.replaceState(
+        null,
+        "",
+        window.location.pathname
+      );
+
+      showLogin();
+
+      setStatus(
+        "loginStatus",
+        "パスワードを更新しました。新しいパスワードでログインしてください。",
+        "success"
+      );
+
+    }catch(error){
+
+      console.error(error);
+
+      setStatus(
+        "newPasswordStatus",
+        error.message||
+        "パスワードを更新できませんでした。",
+        "error"
+      );
+
+    }finally{
+
+      $("updatePasswordButton").disabled=false;
+    }
+  }
+);
+
+/* 動画一覧 */
+
 async function loadVideos(){
+
+  if(listLoading)return;
+
   if(!await requireAdmin())return;
 
-  $("reloadButton").disabled=true;
+  listLoading=true;
+
+  updateControls();
+
   $("videoCount").textContent="読み込み中...";
-  $("videoList").replaceChildren();
-  setStatus("connectionStatus","Supabaseから動画を読み込み中...");
+
+  setStatus(
+    "connectionStatus",
+    "Supabaseから動画を読み込み中..."
+  );
 
   try{
-    const {data,error}=await client
-      .from("videos")
-      .select("id,created_at,title,url,thumbnail,actress,tags,description,sort_order")
-      .order("sort_order",{ascending:false});
 
-    if(error)throw error;
+    const allVideos=[];
 
-    videos=data||[];
+    const pageSize=200;
+
+    let offset=0;
+
+    while(true){
+
+      const {data,error}=await client
+        .from("videos")
+        .select(
+          "id,created_at,title,url,thumbnail,actress,tags,description,sort_order"
+        )
+        .order("sort_order",{ascending:false})
+        .order("id",{ascending:false})
+        .range(offset,offset+pageSize-1);
+
+      if(error)throw error;
+
+      const rows=data||[];
+
+      allVideos.push(...rows);
+
+      if(rows.length<pageSize)break;
+
+      offset+=pageSize;
+    }
+
+    if(!isAdminUser(session))return;
+
+    videos=allVideos;
+
     renderVideos();
-    setStatus("connectionStatus","Supabase接続済み・管理者としてログイン中","success");
+
+    updateAIStats();
+
+    setStatus(
+      "connectionStatus",
+      "Supabase接続済み・管理者としてログイン中",
+      "success"
+    );
 
   }catch(error){
+
     console.error(error);
-    $("videoCount").textContent="読み込みに失敗しました";
+
+    $("videoCount").textContent=
+      "読み込みに失敗しました";
+
     setStatus(
       "connectionStatus",
       "動画を読み込めません。Supabaseの接続設定・SELECTポリシーを確認してください。",
       "error"
     );
+
   }finally{
-    $("reloadButton").disabled=false;
+
+    listLoading=false;
+
+    updateControls();
   }
 }
 
-/* 動画一覧の表示 */
-function renderVideos(){
-  const list=$("videoList");
-  list.replaceChildren();
-  $("videoCount").textContent=videos.length+"本の動画";
+function updateAIStats(){
 
-  if(!videos.length){
-    list.appendChild(safeText("p","登録されている動画はありません。","muted"));
+  const completed=
+    videos.filter(hasDescription).length;
+
+  $("aiTotalCount").textContent=videos.length;
+
+  $("aiCompletedCount").textContent=completed;
+
+  $("aiEmptyCount").textContent=
+    videos.length-completed;
+}
+
+function renderVideos(){
+
+  const list=$("videoList");
+
+  list.replaceChildren();
+
+  const keyword=
+    $("adminSearchInput")
+      .value
+      .trim()
+      .toLowerCase();
+
+  const filter=$("descriptionFilter").value;
+
+  const filtered=videos.filter(video=>{
+
+    const searchable=[
+      video.title,
+      formatTags(video.tags),
+      formatTags(video.actress),
+      video.description
+    ].join(" ").toLowerCase();
+
+    if(keyword&&!searchable.includes(keyword)){
+      return false;
+    }
+
+    if(filter==="empty"&&hasDescription(video)){
+      return false;
+    }
+
+    if(filter==="completed"&&!hasDescription(video)){
+      return false;
+    }
+
+    return true;
+  });
+
+  $("videoCount").textContent=
+    filtered.length+"本 / 全"+videos.length+"本";
+
+  if(!filtered.length){
+
+    list.appendChild(
+      safeText(
+        "p",
+        "該当する動画はありません。",
+        "muted"
+      )
+    );
+
     return;
   }
 
-  videos.forEach(video=>{
+  filtered.forEach(video=>{
+
     const item=document.createElement("article");
+
     item.className="video-item";
 
     const thumbWrap=document.createElement("div");
 
     if(video.thumbnail){
+
       const img=document.createElement("img");
+
       img.className="video-thumb";
+
       img.src=video.thumbnail;
+
       img.alt=video.title||"サムネイル";
+
       img.loading="lazy";
-      img.onerror=()=>img.replaceWith(safeText("div","▶","no-thumb"));
+
+      img.decoding="async";
+
+      img.onerror=()=>{
+
+        img.replaceWith(
+          safeText("div","▶","no-thumb")
+        );
+      };
+
       thumbWrap.appendChild(img);
+
     }else{
-      thumbWrap.appendChild(safeText("div","▶","no-thumb"));
+
+      thumbWrap.appendChild(
+        safeText("div","▶","no-thumb")
+      );
     }
 
     const details=document.createElement("div");
-    details.appendChild(safeText("div",video.title||"無題の動画","video-name"));
-    details.appendChild(safeText("div","登録日："+formatDate(video.created_at),"video-meta"));
+
+    details.appendChild(
+      safeText(
+        "div",
+        video.title||"無題の動画",
+        "video-name"
+      )
+    );
+
+    details.appendChild(
+      safeText(
+        "div",
+        "登録日："+formatDate(video.created_at),
+        "video-meta"
+      )
+    );
 
     const cleanTags=formatTags(video.tags);
+
     const cleanActresses=formatTags(video.actress);
 
     if(cleanTags){
+
       details.appendChild(
-        safeText("div","タグ："+cleanTags,"video-meta")
+        safeText(
+          "div",
+          "タグ："+cleanTags,
+          "video-meta"
+        )
       );
     }
 
     if(cleanActresses){
+
       details.appendChild(
-        safeText("div","出演："+cleanActresses,"video-meta")
+        safeText(
+          "div",
+          "出演："+cleanActresses,
+          "video-meta"
+        )
+      );
+    }
+
+    if(hasDescription(video)){
+
+      details.appendChild(
+        safeText(
+          "div",
+          "✓ 説明文あり",
+          "description-exists"
+        )
+      );
+
+    }else{
+
+      details.appendChild(
+        safeText(
+          "div",
+          "説明文なし",
+          "description-empty"
+        )
       );
     }
 
     const actions=document.createElement("div");
+
     actions.className="video-actions";
 
     const edit=document.createElement("button");
+
     edit.type="button";
+
     edit.textContent="編集";
-    edit.addEventListener("click",()=>openEditForm(video.id));
+
+    edit.dataset.writeAction="true";
+
+    edit.addEventListener(
+      "click",
+      ()=>openEditForm(video.id)
+    );
 
     const open=document.createElement("button");
+
     open.type="button";
+
     open.textContent="動画URLを開く ↗";
+
     open.addEventListener("click",()=>{
+
       try{
+
         const u=new URL(video.url);
-        if(!["https:","http:"].includes(u.protocol))throw new Error();
-        window.open(u.href,"_blank","noopener,noreferrer");
-      }catch(e){
+
+        if(!["https:","http:"].includes(u.protocol)){
+          throw new Error();
+        }
+
+        window.open(
+          u.href,
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+      }catch(error){
+
         notify("動画URLが正しくありません");
       }
     });
 
     const del=document.createElement("button");
+
     del.type="button";
+
     del.textContent="削除";
+
     del.className="danger";
-    del.addEventListener("click",()=>deleteVideo(video.id));
+
+    del.dataset.writeAction="true";
+
+    del.addEventListener(
+      "click",
+      ()=>deleteVideo(video.id)
+    );
 
     actions.append(edit,open,del);
+
     details.appendChild(actions);
+
     item.append(thumbWrap,details);
+
     list.appendChild(item);
   });
+
+  updateControls();
 }
 
+$("adminSearchInput")
+  .addEventListener("input",renderVideos);
+
+$("descriptionFilter")
+  .addEventListener("change",renderVideos);
+
+/* AI通信 */
+
+async function generateDescription(title,tags){
+
+  if(!await requireAdmin()){
+
+    const error=new Error(
+      "管理者としてログインしてください"
+    );
+
+    error.status=401;
+
+    throw error;
+  }
+
+  const cleanTitle=String(title||"").trim();
+
+  const cleanTags=parseTags(tags);
+
+  if(!cleanTitle){
+
+    const error=new Error(
+      "タイトルを入力してください"
+    );
+
+    error.status=400;
+
+    throw error;
+  }
+
+  const {data,error}=
+    await client.auth.getSession();
+
+  if(error)throw error;
+
+  const currentSession=data.session;
+
+  if(
+    !isAdminUser(currentSession)||
+    !currentSession.access_token
+  ){
+
+    const authError=new Error(
+      "ログインし直してください"
+    );
+
+    authError.status=401;
+
+    throw authError;
+  }
+
+  session=currentSession;
+
+  const controller=new AbortController();
+
+  aiController=controller;
+
+  const timer=setTimeout(()=>{
+    controller.abort();
+  },45000);
+
+  try{
+
+    const response=await fetch(
+      AI_ENDPOINT,
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "Authorization":
+            "Bearer "+currentSession.access_token
+        },
+        body:JSON.stringify({
+          title:cleanTitle,
+          tags:cleanTags
+        }),
+        signal:controller.signal,
+        cache:"no-store"
+      }
+    );
+
+    let result;
+
+    try{
+
+      result=await response.json();
+
+    }catch(error){
+
+      result={};
+    }
+
+    if(!response.ok){
+
+      const requestError=new Error(
+        result.error||
+        "AIとの通信に失敗しました（"+
+        response.status+
+        "）"
+      );
+
+      requestError.status=response.status;
+
+      throw requestError;
+    }
+
+    const description=
+      typeof result.description==="string"
+        ?result.description.trim()
+        :"";
+
+    if(!description){
+
+      const emptyError=new Error(
+        "説明文を生成できませんでした"
+      );
+
+      emptyError.status=422;
+
+      throw emptyError;
+    }
+
+    if(description.length>1000){
+
+      const lengthError=new Error(
+        "生成された説明文が長すぎます"
+      );
+
+      lengthError.status=422;
+
+      throw lengthError;
+    }
+
+    return description;
+
+  }catch(error){
+
+    if(error.name==="AbortError"){
+
+      const abortError=new Error(
+        aiStopRequested
+          ?"生成を停止しました"
+          :"AIとの通信がタイムアウトしました"
+      );
+
+      abortError.status=408;
+
+      throw abortError;
+    }
+
+    throw error;
+
+  }finally{
+
+    clearTimeout(timer);
+
+    if(aiController===controller){
+
+      aiController=null;
+    }
+  }
+}
+
+/* 個別AI生成 */
+
+$("aiGenerateButton").addEventListener(
+  "click",
+  async ()=>{
+
+    if(
+      aiGenerating||
+      aiRunning||
+      aiSaving||
+      formSaving
+    ){
+      return;
+    }
+
+    if(!await requireAdmin())return;
+
+    const title=$("title").value.trim();
+
+    const tags=$("tags").value.trim();
+
+    if(!title){
+
+      setStatus(
+        "aiGenerateStatus",
+        "先に動画タイトルを入力してください。",
+        "error"
+      );
+
+      return;
+    }
+
+    if(!tags){
+
+      setStatus(
+        "aiGenerateStatus",
+        "先にタグを入力してください。",
+        "error"
+      );
+
+      return;
+    }
+
+    const oldDescription=
+      $("description").value;
+
+    if(oldDescription.trim()){
+
+      if(!confirm(
+        "現在の説明文をAIの生成結果に置き換えますか？\n保存するまではデータベースに反映されません。"
+      )){
+        return;
+      }
+    }
+
+    const version=formVersion;
+
+    aiGenerating=true;
+
+    aiStopRequested=false;
+
+    updateControls();
+
+    $("aiGenerateButton").textContent=
+      "生成中...";
+
+    setStatus(
+      "aiGenerateStatus",
+      "Geminiが説明文を生成しています..."
+    );
+
+    try{
+
+      const description=
+        await generateDescription(title,tags);
+
+      if(
+        version!==formVersion||
+        !isAdminUser(session)
+      ){
+        return;
+      }
+
+      $("description").value=description;
+
+      setStatus(
+        "aiGenerateStatus",
+        "生成完了："+description.length+
+        "文字。内容を確認して保存してください。",
+        "success"
+      );
+
+      notify("説明文を生成しました");
+
+    }catch(error){
+
+      if(version===formVersion){
+
+        setStatus(
+          "aiGenerateStatus",
+          error.message||
+          "説明文を生成できませんでした。",
+          "error"
+        );
+      }
+
+    }finally{
+
+      aiGenerating=false;
+
+      $("aiGenerateButton").textContent=
+        "✨ AIで説明文を生成";
+
+      updateControls();
+    }
+  }
+);
+
+/* 一括生成の進捗 */
+
+function setAIProgress(done,total){
+
+  const percent=total
+    ?Math.round(done/total*100)
+    :0;
+
+  $("aiProgressArea").classList.remove("hidden");
+
+  $("aiProgressBar").style.width=
+    percent+"%";
+
+  $("aiProgress").setAttribute(
+    "aria-valuenow",
+    String(percent)
+  );
+
+  $("aiProgressText").textContent=
+    done+" / "+total+"本 処理済み（"+
+    percent+"%）";
+}
+
+/* 一括生成の確認画面 */
+
+function renderAIDrafts(){
+
+  const list=$("aiPreviewList");
+
+  list.replaceChildren();
+
+  $("aiPreviewArea").classList.toggle(
+    "hidden",
+    !aiDrafts.length
+  );
+
+  aiDrafts.forEach(draft=>{
+
+    const item=document.createElement("article");
+
+    item.className="ai-preview-item";
+
+    const label=document.createElement("label");
+
+    const checkbox=document.createElement("input");
+
+    checkbox.type="checkbox";
+
+    checkbox.checked=draft.selected;
+
+    checkbox.addEventListener("change",()=>{
+
+      draft.selected=checkbox.checked;
+    });
+
+    label.append(
+      checkbox,
+      safeText("span",draft.title)
+    );
+
+    const textarea=document.createElement("textarea");
+
+    textarea.value=draft.description;
+
+    textarea.maxLength=1000;
+
+    textarea.setAttribute(
+      "aria-label",
+      draft.title+"の生成説明文"
+    );
+
+    const counter=safeText(
+      "div",
+      draft.description.length+"文字",
+      "muted"
+    );
+
+    textarea.addEventListener("input",()=>{
+
+      draft.description=textarea.value;
+
+      counter.textContent=
+        textarea.value.length+"文字";
+    });
+
+    item.append(
+      label,
+      textarea,
+      counter
+    );
+
+    list.appendChild(item);
+  });
+
+  updateControls();
+}
+
+/* 一括AI生成 */
+
+$("aiBulkButton").addEventListener(
+  "click",
+  async ()=>{
+
+    if(aiRunning||aiSaving||aiGenerating)return;
+
+    if(!await requireAdmin())return;
+
+    const pendingIds=new Set(
+      aiDrafts.map(draft=>String(draft.id))
+    );
+
+    const eligible=videos.filter(video=>{
+
+      return (
+        !hasDescription(video)&&
+        !pendingIds.has(String(video.id))&&
+        Boolean(String(video.title||"").trim())&&
+        parseTags(video.tags).length>0
+      );
+    });
+
+    if(!eligible.length){
+
+      setStatus(
+        "aiBulkStatus",
+        "生成可能な未登録動画はありません。タイトルとタグが登録されているか確認してください。",
+        "success"
+      );
+
+      return;
+    }
+
+    const limit=$("aiBatchLimit").value;
+
+    const targets=limit==="all"
+      ?eligible
+      :eligible.slice(0,Number(limit));
+
+    if(!confirm(
+      targets.length+
+      "本の説明文を生成しますか？\n生成結果は確認後に保存されます。"
+    )){
+      return;
+    }
+
+    aiRunning=true;
+
+    aiStopRequested=false;
+
+    updateControls();
+
+    $("aiStopButton").classList.remove("hidden");
+
+    let processed=0;
+    let generated=0;
+    let failed=0;
+    let stoppedReason="";
+
+    setAIProgress(0,targets.length);
+
+    try{
+
+      for(const video of targets){
+
+        if(
+          aiStopRequested||
+          !isAdminUser(session)
+        ){
+          break;
+        }
+
+        setStatus(
+          "aiBulkStatus",
+          "生成中："+(processed+1)+
+          " / "+targets.length+"本"
+        );
+
+        let stopNow=false;
+
+        try{
+
+          const description=
+            await generateDescription(
+              video.title,
+              video.tags
+            );
+
+          if(
+            aiStopRequested||
+            !isAdminUser(session)
+          ){
+            break;
+          }
+
+          aiDrafts.push({
+            id:video.id,
+            title:video.title,
+            originalDescription:video.description,
+            originalTags:video.tags,
+            description,
+            selected:true
+          });
+
+          generated++;
+
+          renderAIDrafts();
+
+        }catch(error){
+
+          if(aiStopRequested){
+
+            break;
+          }
+
+          failed++;
+
+          if(error.status===429){
+
+            stoppedReason=
+              "APIの利用上限に達したため停止しました。";
+
+            stopNow=true;
+
+          }else if(
+            error.status===401||
+            error.status===403
+          ){
+
+            stoppedReason=
+              "認証に失敗したため停止しました。";
+
+            stopNow=true;
+
+          }else if(
+            error.status===408||
+            !error.status||
+            error.status>=500||
+            error.status===404
+          ){
+
+            stoppedReason=
+              error.message+
+              "。通信状況を確認してください。";
+
+            stopNow=true;
+
+          }else{
+
+            setStatus(
+              "aiBulkStatus",
+              "生成できない動画をスキップしました。",
+              "error"
+            );
+          }
+        }
+
+        processed++;
+
+        setAIProgress(
+          processed,
+          targets.length
+        );
+
+        if(stopNow)break;
+
+        if(
+          processed<targets.length&&
+          !aiStopRequested
+        ){
+
+          await sleep(AI_INTERVAL);
+        }
+      }
+
+      const summary=
+        "生成成功："+generated+
+        "本 / 失敗："+failed+"本。";
+
+      if(stoppedReason){
+
+        setStatus(
+          "aiBulkStatus",
+          stoppedReason+" "+summary,
+          "error"
+        );
+
+      }else if(aiStopRequested){
+
+        setStatus(
+          "aiBulkStatus",
+          "生成を停止しました。"+summary
+        );
+
+      }else{
+
+        setStatus(
+          "aiBulkStatus",
+          summary+
+          "生成結果を確認してください。",
+          failed?"":"success"
+        );
+      }
+
+    }finally{
+
+      aiRunning=false;
+
+      $("aiStopButton").classList.add("hidden");
+
+      updateControls();
+    }
+  }
+);
+
+$("aiStopButton").addEventListener(
+  "click",
+  ()=>{
+
+    aiStopRequested=true;
+
+    if(aiController){
+
+      aiController.abort();
+    }
+
+    setStatus(
+      "aiBulkStatus",
+      "生成を停止しています..."
+    );
+
+    updateControls();
+  }
+);
+
+/* 一括生成結果の保存 */
+
+$("aiSaveAllButton").addEventListener(
+  "click",
+  async ()=>{
+
+    if(aiSaving||aiRunning||aiGenerating)return;
+
+    if(!await requireAdmin())return;
+
+    const targets=aiDrafts.filter(draft=>{
+
+      return (
+        draft.selected&&
+        draft.description.trim()
+      );
+    });
+
+    if(!targets.length){
+
+      notify("保存する説明文を選択してください");
+
+      return;
+    }
+
+    if(!confirm(
+      targets.length+
+      "本の説明文をSupabaseに保存しますか？"
+    )){
+      return;
+    }
+
+    aiSaving=true;
+
+    updateControls();
+
+    let saved=0;
+    let skipped=0;
+    let failed=0;
+
+    const completedIds=new Set();
+
+    try{
+
+      for(const draft of targets){
+
+        if(!isAdminUser(session))break;
+
+        setStatus(
+          "aiBulkStatus",
+          "説明文を保存しています... "+
+          (saved+skipped+failed+1)+
+          " / "+targets.length
+        );
+
+        try{
+
+          const {data:current,error:readError}=
+            await client
+              .from("videos")
+              .select("id,title,tags,description")
+              .eq("id",draft.id)
+              .maybeSingle();
+
+          if(readError)throw readError;
+
+          if(
+            !current||
+            hasDescription(current)||
+            current.title!==draft.title||
+            formatTags(current.tags)!==
+              formatTags(draft.originalTags)
+          ){
+
+            skipped++;
+
+            completedIds.add(String(draft.id));
+
+            continue;
+          }
+
+          let query=client
+            .from("videos")
+            .update({
+              description:draft.description.trim()
+            })
+            .eq("id",draft.id)
+            .eq("title",current.title);
+
+          if(current.tags===null){
+
+            query=query.is("tags",null);
+
+          }else if(typeof current.tags==="string"){
+
+            query=query.eq("tags",current.tags);
+
+          }else{
+
+            throw new Error(
+              "タグの保存形式を確認してください"
+            );
+          }
+
+          if(current.description===null){
+
+            query=query.is("description",null);
+
+          }else{
+
+            query=query.eq(
+              "description",
+              current.description
+            );
+          }
+
+          const {data,error}=await query.select("id");
+
+          if(error)throw error;
+
+          if(!data||!data.length){
+
+            skipped++;
+
+          }else{
+
+            saved++;
+
+            const local=videos.find(video=>{
+              return String(video.id)===
+                String(draft.id);
+            });
+
+            if(local){
+
+              local.description=
+                draft.description.trim();
+            }
+          }
+
+          completedIds.add(String(draft.id));
+
+        }catch(error){
+
+          console.error(error);
+
+          failed++;
+        }
+      }
+
+      aiDrafts=aiDrafts.filter(draft=>{
+
+        return !completedIds.has(String(draft.id));
+      });
+
+      renderAIDrafts();
+
+      updateAIStats();
+
+      await loadVideos();
+
+      setStatus(
+        "aiBulkStatus",
+        "保存完了："+saved+
+        "本 / スキップ："+skipped+
+        "本 / 失敗："+failed+"本",
+        failed?"error":"success"
+      );
+
+      notify(saved+"本の説明文を保存しました");
+
+    }finally{
+
+      aiSaving=false;
+
+      updateControls();
+    }
+  }
+);
+
+$("aiDiscardButton").addEventListener(
+  "click",
+  ()=>{
+
+    if(aiRunning||aiSaving)return;
+
+    if(aiDrafts.length){
+
+      if(!confirm(
+        "保存していない生成結果を破棄しますか？"
+      )){
+        return;
+      }
+    }
+
+    aiDrafts=[];
+
+    renderAIDrafts();
+
+    $("aiProgressArea").classList.add("hidden");
+
+    setStatus(
+      "aiBulkStatus",
+      "生成結果を破棄しました"
+    );
+  }
+);
+
+/* 登録・編集フォーム */
+
 function clearPreviewObjectURL(){
+
   if(previewObjectURL){
+
     URL.revokeObjectURL(previewObjectURL);
+
     previewObjectURL=null;
   }
 }
 
 function resetForm(){
+
+  formVersion++;
+
   clearPreviewObjectURL();
+
   $("videoForm").reset();
+
   $("videoId").value="";
-  $("formTitle").textContent="新しい動画を追加";
-  $("saveButton").textContent="保存する";
+
+  $("formTitle").textContent=
+    "新しい動画を追加";
+
+  $("saveButton").textContent=
+    "保存する";
+
   $("thumbnailPreview").removeAttribute("src");
+
   $("thumbnailPreview").classList.add("hidden");
+
   uploadedThumbnailBlob=null;
+
   setStatus("formStatus","");
   setStatus("imageStatus","");
+  setStatus("aiGenerateStatus","");
 }
 
 function openAddForm(){
+
   if(!isAdminUser(session)){
+
     notify("管理者としてログインしてください");
+
+    return;
+  }
+
+  if(
+    aiRunning||
+    aiSaving||
+    aiGenerating||
+    formSaving||
+    imageProcessing
+  ){
     return;
   }
 
   resetForm();
+
   $("formPanel").classList.remove("hidden");
-  $("formPanel").scrollIntoView({behavior:"smooth",block:"start"});
+
+  $("formPanel").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
 
 function openEditForm(id){
+
   if(!isAdminUser(session))return;
 
-  const video=videos.find(v=>String(v.id)===String(id));
+  if(
+    aiRunning||
+    aiSaving||
+    aiGenerating||
+    formSaving||
+    imageProcessing
+  ){
+    return;
+  }
+
+  const video=videos.find(v=>{
+
+    return String(v.id)===String(id);
+  });
+
   if(!video)return;
 
   resetForm();
+
   $("videoId").value=video.id;
+
   $("title").value=video.title||"";
+
   $("url").value=video.url||"";
+
   $("thumbnailUrl").value=video.thumbnail||"";
 
-  // 編集時に余計な引用符・括弧を除去して表示
   $("tags").value=formatTags(video.tags);
+
   $("actresses").value=formatTags(video.actress);
 
   $("description").value=video.description||"";
 
   if(video.thumbnail){
+
     $("thumbnailPreview").src=video.thumbnail;
+
     $("thumbnailPreview").classList.remove("hidden");
   }
 
   $("formTitle").textContent="動画を編集";
+
   $("saveButton").textContent="変更を保存";
+
   $("formPanel").classList.remove("hidden");
-  $("formPanel").scrollIntoView({behavior:"smooth",block:"start"});
+
+  $("formPanel").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
 
-/* 画像を中央基準で16:9にトリミング */
+/* 画像トリミング */
+
 function cropImage(file){
+
   return new Promise((resolve,reject)=>{
+
     if(!file.type.startsWith("image/")){
-      reject(new Error("画像ファイルを選択してください"));
+
+      reject(new Error(
+        "画像ファイルを選択してください"
+      ));
+
       return;
     }
 
     const reader=new FileReader();
-    reader.onerror=()=>reject(new Error("画像を読み込めません"));
+
+    reader.onerror=()=>{
+
+      reject(new Error(
+        "画像を読み込めません"
+      ));
+    };
 
     reader.onload=event=>{
+
       const image=new Image();
-      image.onerror=()=>reject(new Error("画像を開けません"));
+
+      image.onerror=()=>{
+
+        reject(new Error(
+          "画像を開けません"
+        ));
+      };
 
       image.onload=()=>{
+
         const canvas=document.createElement("canvas");
+
         const targetRatio=16/9;
+
         const ratio=image.width/image.height;
-        let sx=0,sy=0,sw=image.width,sh=image.height;
+
+        let sx=0;
+        let sy=0;
+        let sw=image.width;
+        let sh=image.height;
 
         if(ratio>targetRatio){
+
           sw=image.height*targetRatio;
+
           sx=(image.width-sw)/2;
+
         }else{
+
           sh=image.width/targetRatio;
+
           sy=(image.height-sh)/2;
         }
 
         canvas.width=1280;
+
         canvas.height=720;
 
         const ctx=canvas.getContext("2d");
+
         if(!ctx){
-          reject(new Error("画像処理に失敗しました"));
+
+          reject(new Error(
+            "画像処理に失敗しました"
+          ));
+
           return;
         }
 
-        ctx.drawImage(image,sx,sy,sw,sh,0,0,1280,720);
+        ctx.drawImage(
+          image,
+          sx,sy,sw,sh,
+          0,0,1280,720
+        );
 
         canvas.toBlob(blob=>{
+
           if(!blob){
-            reject(new Error("画像の変換に失敗しました"));
+
+            reject(new Error(
+              "画像の変換に失敗しました"
+            ));
+
             return;
           }
+
           resolve(blob);
+
         },"image/jpeg",0.84);
       };
 
@@ -783,284 +2888,691 @@ function cropImage(file){
   });
 }
 
-/* Storageに画像をアップロード */
+/* Storageアップロード */
+
 async function uploadThumbnail(blob){
-  if(!blob)throw new Error("アップロードする画像がありません");
-  if(!await requireAdmin())throw new Error("管理者としてログインしてください");
 
-  const randomPart=Math.random().toString(36).slice(2,12);
-  const filePath="admin/"+Date.now()+"-"+randomPart+".jpg";
+  if(!blob){
 
-  const {data,error}=await client.storage.from(STORAGE_BUCKET).upload(
-    filePath,blob,{
-      contentType:"image/jpeg",
-      cacheControl:"31536000",
-      upsert:false
-    }
-  );
-
-  if(error){
-    console.error("Storage upload error:",error);
-    throw new Error("画像をStorageに保存できませんでした。StorageのINSERTポリシーを確認してください。");
+    throw new Error(
+      "アップロードする画像がありません"
+    );
   }
 
-  const {data:publicData}=client.storage.from(STORAGE_BUCKET).getPublicUrl(data.path);
-  if(!publicData||!publicData.publicUrl)throw new Error("画像の公開URLを取得できませんでした");
+  if(!await requireAdmin()){
+
+    throw new Error(
+      "管理者としてログインしてください"
+    );
+  }
+
+  const randomPart=
+    Math.random().toString(36).slice(2,12);
+
+  const filePath=
+    "admin/"+Date.now()+"-"+randomPart+".jpg";
+
+  const {data,error}=
+    await client.storage
+      .from(STORAGE_BUCKET)
+      .upload(
+        filePath,
+        blob,
+        {
+          contentType:"image/jpeg",
+          cacheControl:"31536000",
+          upsert:false
+        }
+      );
+
+  if(error){
+
+    console.error("Storage upload error:",error);
+
+    throw new Error(
+      "画像をStorageに保存できませんでした。StorageのINSERTポリシーを確認してください。"
+    );
+  }
+
+  const {data:publicData}=
+    client.storage
+      .from(STORAGE_BUCKET)
+      .getPublicUrl(data.path);
+
+  if(!publicData||!publicData.publicUrl){
+
+    throw new Error(
+      "画像の公開URLを取得できませんでした"
+    );
+  }
+
   return publicData.publicUrl;
 }
 
-$("thumbnailFile").addEventListener("change",async function(){
-  const file=this.files&&this.files[0];
-  if(!file)return;
+$("thumbnailFile").addEventListener(
+  "change",
+  async function(){
 
-  uploadedThumbnailBlob=null;
-  clearPreviewObjectURL();
-  setStatus("imageStatus","画像を処理しています...");
+    const file=this.files&&this.files[0];
 
-  try{
-    const blob=await cropImage(file);
-    uploadedThumbnailBlob=blob;
-    previewObjectURL=URL.createObjectURL(blob);
-    $("thumbnailUrl").value="";
-    $("thumbnailPreview").src=previewObjectURL;
-    $("thumbnailPreview").classList.remove("hidden");
-    setStatus("imageStatus","画像の準備ができました。保存時にStorageへアップロードします。","success");
-  }catch(error){
-    console.error(error);
-    setStatus("imageStatus",error.message||"画像を処理できませんでした","error");
-    this.value="";
-  }
-});
+    if(!file)return;
 
-$("thumbnailUrl").addEventListener("input",function(){
-  const value=this.value.trim();
-  if(!value)return;
+    const version=formVersion;
 
-  uploadedThumbnailBlob=null;
-  clearPreviewObjectURL();
-  $("thumbnailPreview").src=value;
-  $("thumbnailPreview").classList.remove("hidden");
-  setStatus("imageStatus","");
-});
+    uploadedThumbnailBlob=null;
 
-/* 動画の追加・編集 */
-$("videoForm").addEventListener("submit",async function(event){
-  event.preventDefault();
-  if(!await requireAdmin())return;
+    clearPreviewObjectURL();
 
-  const id=$("videoId").value;
-  const title=$("title").value.trim();
-  const url=$("url").value.trim();
+    imageProcessing=true;
 
-  if(!title||!url){
-    setStatus("formStatus","タイトルと動画URLを入力してください","error");
-    return;
-  }
+    updateControls();
 
-  try{
-    const parsedURL=new URL(url);
-    if(!["https:","http:"].includes(parsedURL.protocol))throw new Error();
-  }catch(error){
-    setStatus("formStatus","正しい動画URLを入力してください","error");
-    return;
-  }
+    setStatus(
+      "imageStatus",
+      "画像を処理しています..."
+    );
 
-  const enteredThumbnail=$("thumbnailUrl").value.trim();
-  const old=videos.find(v=>String(v.id)===String(id));
-
-  if(enteredThumbnail){
     try{
-      const imageURL=new URL(enteredThumbnail);
-      if(!["https:","http:"].includes(imageURL.protocol))throw new Error();
+
+      const blob=await cropImage(file);
+
+      if(
+        version!==formVersion||
+        !isAdminUser(session)
+      ){
+        return;
+      }
+
+      uploadedThumbnailBlob=blob;
+
+      previewObjectURL=
+        URL.createObjectURL(blob);
+
+      $("thumbnailUrl").value="";
+
+      $("thumbnailPreview").src=
+        previewObjectURL;
+
+      $("thumbnailPreview").classList.remove("hidden");
+
+      setStatus(
+        "imageStatus",
+        "画像の準備ができました。保存時にStorageへアップロードします。",
+        "success"
+      );
+
     }catch(error){
-      setStatus("formStatus","サムネイル画像URLを確認してください","error");
+
+      console.error(error);
+
+      setStatus(
+        "imageStatus",
+        error.message||
+        "画像を処理できませんでした",
+        "error"
+      );
+
+      this.value="";
+
+    }finally{
+
+      imageProcessing=false;
+
+      updateControls();
+    }
+  }
+);
+
+$("thumbnailUrl").addEventListener(
+  "input",
+  function(){
+
+    const value=this.value.trim();
+
+    if(!value)return;
+
+    uploadedThumbnailBlob=null;
+
+    $("thumbnailFile").value="";
+
+    clearPreviewObjectURL();
+
+    $("thumbnailPreview").src=value;
+
+    $("thumbnailPreview").classList.remove("hidden");
+
+    setStatus("imageStatus","");
+  }
+);
+
+/* 動画保存 */
+
+$("videoForm").addEventListener(
+  "submit",
+  async function(event){
+
+    event.preventDefault();
+
+    if(
+      formSaving||
+      imageProcessing||
+      aiGenerating||
+      aiRunning||
+      aiSaving
+    ){
       return;
     }
-  }
 
-  $("saveButton").disabled=true;
-  $("reloadButton").disabled=true;
+    if(!await requireAdmin())return;
 
-  try{
-    let thumbnail=enteredThumbnail;
+    const id=$("videoId").value;
 
-    if(uploadedThumbnailBlob){
-      setStatus("formStatus","サムネイルをStorageにアップロードしています...");
-      thumbnail=await uploadThumbnail(uploadedThumbnailBlob);
-    }else if(!enteredThumbnail){
-      thumbnail=old?.thumbnail||"";
+    const title=$("title").value.trim();
+
+    const url=$("url").value.trim();
+
+    if(!title||!url){
+
+      setStatus(
+        "formStatus",
+        "タイトルと動画URLを入力してください",
+        "error"
+      );
+
+      return;
     }
 
-    // 保存前にタグと出演女優を正規化する
-    const cleanTags=formatTags($("tags").value);
-    const cleanActresses=formatTags($("actresses").value);
+    try{
 
-    const payload={
-      title,
-      url,
-      thumbnail:thumbnail||null,
-      tags:cleanTags,
-      actress:cleanActresses,
-      description:$("description").value.trim(),
-      sort_order:old
-        ?Number(old.sort_order||new Date(old.created_at||0).getTime())
-        :Date.now()
-    };
+      const parsedURL=new URL(url);
 
-    setStatus("formStatus","動画情報を保存しています...");
+      if(
+        !["https:","http:"].includes(
+          parsedURL.protocol
+        )
+      ){
+        throw new Error();
+      }
 
-    let result;
+    }catch(error){
 
-    if(id){
-      result=await client.from("videos").update(payload).eq("id",id).select("id").single();
-    }else{
-      result=await client.from("videos").insert(payload).select("id").single();
+      setStatus(
+        "formStatus",
+        "正しい動画URLを入力してください",
+        "error"
+      );
+
+      return;
     }
 
-    if(result.error)throw result.error;
+    const enteredThumbnail=
+      $("thumbnailUrl").value.trim();
 
-    $("formPanel").classList.add("hidden");
-    resetForm();
-    await loadVideos();
-    notify(id?"動画を更新しました":"動画を追加しました");
+    const old=videos.find(v=>{
 
-  }catch(error){
-    console.error(error);
-    setStatus("formStatus",error.message||"保存できませんでした。Supabaseの設定を確認してください。","error");
-  }finally{
-    $("saveButton").disabled=false;
-    $("reloadButton").disabled=false;
+      return String(v.id)===String(id);
+    });
+
+    if(enteredThumbnail){
+
+      try{
+
+        const imageURL=new URL(enteredThumbnail);
+
+        if(
+          !["https:","http:"].includes(
+            imageURL.protocol
+          )
+        ){
+          throw new Error();
+        }
+
+      }catch(error){
+
+        setStatus(
+          "formStatus",
+          "サムネイル画像URLを確認してください",
+          "error"
+        );
+
+        return;
+      }
+    }
+
+    const description=
+      $("description").value.trim();
+
+    const cleanTags=
+      formatTags($("tags").value);
+
+    const cleanActresses=
+      formatTags($("actresses").value);
+
+    formSaving=true;
+
+    updateControls();
+
+    try{
+
+      let thumbnail=enteredThumbnail;
+
+      if(uploadedThumbnailBlob){
+
+        setStatus(
+          "formStatus",
+          "サムネイルをStorageにアップロードしています..."
+        );
+
+        thumbnail=
+          await uploadThumbnail(
+            uploadedThumbnailBlob
+          );
+
+      }else if(!enteredThumbnail){
+
+        thumbnail=old?.thumbnail||"";
+      }
+
+      const payload={
+        title,
+        url,
+        thumbnail:thumbnail||null,
+        tags:cleanTags,
+        actress:cleanActresses,
+        description,
+        sort_order:old
+          ?Number(
+              old.sort_order||
+              new Date(old.created_at||0).getTime()
+            )
+          :Date.now()
+      };
+
+      setStatus(
+        "formStatus",
+        "動画情報を保存しています..."
+      );
+
+      let result;
+
+      if(id){
+
+        result=await client
+          .from("videos")
+          .update(payload)
+          .eq("id",id)
+          .select("id")
+          .single();
+
+      }else{
+
+        result=await client
+          .from("videos")
+          .insert(payload)
+          .select("id")
+          .single();
+      }
+
+      if(result.error)throw result.error;
+
+      $("formPanel").classList.add("hidden");
+
+      resetForm();
+
+      await loadVideos();
+
+      notify(
+        id
+          ?"動画を更新しました"
+          :"動画を追加しました"
+      );
+
+    }catch(error){
+
+      console.error(error);
+
+      setStatus(
+        "formStatus",
+        error.message||
+        "保存できませんでした。Supabaseの設定を確認してください。",
+        "error"
+      );
+
+    }finally{
+
+      formSaving=false;
+
+      updateControls();
+    }
   }
-});
+);
 
-/* 動画の削除 */
+/* 動画削除 */
+
 async function deleteVideo(id){
+
+  if(
+    aiRunning||
+    aiSaving||
+    aiGenerating||
+    formSaving||
+    imageProcessing
+  ){
+    return;
+  }
+
   if(!await requireAdmin())return;
 
-  const video=videos.find(v=>String(v.id)===String(id));
+  const video=videos.find(v=>{
+
+    return String(v.id)===String(id);
+  });
+
   if(!video)return;
 
-  if(!confirm("「"+video.title+"」を削除しますか？\nこの操作は取り消せません。"))return;
+  if(!confirm(
+    "「"+video.title+
+    "」を削除しますか？\n"+
+    "この操作は取り消せません。"
+  )){
+    return;
+  }
+
+  formSaving=true;
+
+  updateControls();
 
   try{
-    const {error}=await client.from("videos").delete().eq("id",id);
+
+    const {error}=await client
+      .from("videos")
+      .delete()
+      .eq("id",id);
+
     if(error)throw error;
+
+    aiDrafts=aiDrafts.filter(draft=>{
+
+      return String(draft.id)!==String(id);
+    });
+
+    renderAIDrafts();
+
+    if(
+      $("videoId").value===String(id)
+    ){
+
+      $("formPanel").classList.add("hidden");
+
+      resetForm();
+    }
+
     await loadVideos();
+
     notify("動画を削除しました");
+
   }catch(error){
+
     console.error(error);
-    notify("削除できませんでした。管理者権限を確認してください。");
+
+    notify(
+      "削除できませんでした。管理者権限を確認してください。"
+    );
+
+  }finally{
+
+    formSaving=false;
+
+    updateControls();
   }
 }
 
-/* ログインフォーム */
-$("loginForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  login($("email").value.trim(),$("password").value);
-});
+/* イベント登録 */
 
-$("newVideoButton").addEventListener("click",openAddForm);
-$("reloadButton").addEventListener("click",loadVideos);
+$("loginForm").addEventListener(
+  "submit",
+  event=>{
 
-$("cancelButton").addEventListener("click",()=>{
+    event.preventDefault();
+
+    login(
+      $("email").value.trim(),
+      $("password").value
+    );
+  }
+);
+
+$("newVideoButton")
+  .addEventListener("click",openAddForm);
+
+$("reloadButton")
+  .addEventListener("click",loadVideos);
+
+$("cancelButton").addEventListener(
+  "click",
+  ()=>{
+
+    if(
+      formSaving||
+      aiGenerating||
+      imageProcessing
+    ){
+      return;
+    }
+
+    $("formPanel").classList.add("hidden");
+
+    resetForm();
+  }
+);
+
+function clearAdminData(){
+
+  aiStopRequested=true;
+
+  if(aiController){
+
+    aiController.abort();
+  }
+
+  videos=[];
+
+  aiDrafts=[];
+
+  $("videoList").replaceChildren();
+
+  $("videoCount").textContent="";
+
   $("formPanel").classList.add("hidden");
+
+  $("aiProgressArea").classList.add("hidden");
+
   resetForm();
-});
+
+  renderAIDrafts();
+
+  updateAIStats();
+
+  setStatus("aiBulkStatus","");
+}
+
+/* ログアウト */
 
 async function logout(){
+
+  if(formSaving||aiSaving)return;
+
   try{
-    await client.auth.signOut();
+
+    if(aiDrafts.length){
+
+      if(!confirm(
+        "未保存の生成結果があります。ログアウトしますか？"
+      )){
+        return;
+      }
+    }
+
+    aiStopRequested=true;
+
+    if(aiController){
+
+      aiController.abort();
+    }
+
+    const {error}=
+      await client.auth.signOut();
+
+    if(error)throw error;
+
     session=null;
-    videos=[];
-    $("videoList").replaceChildren();
-    $("videoCount").textContent="";
+
+    clearAdminData();
+
     showLogin();
+
     notify("ログアウトしました");
+
   }catch(error){
+
     console.error(error);
+
     notify("ログアウトできませんでした");
   }
 }
 
-$("logoutTop").addEventListener("click",logout);
+$("logoutTop")
+  .addEventListener("click",logout);
 
-/*
- * パスワード再設定リンクで戻ってきたときの認証イベント。
- */
-client.auth.onAuthStateChange((event,newSession)=>{
-  if(event==="PASSWORD_RECOVERY"){
-    recoveryMode=true;
-    session=newSession;
-    showNewPassword();
-    return;
-  }
+/* 認証イベント */
 
-  if(event==="SIGNED_OUT"){
-    session=null;
-    if(!recoveryMode)showLogin();
-    return;
-  }
+client.auth.onAuthStateChange(
+  (event,newSession)=>{
 
-  /*
-   * ログインフォーム経由でログインしたときのみ、
-   * login()側で管理画面を表示する。
-   */
-  if(event==="SIGNED_IN"&&authReady){
-    session=newSession;
-    if(!isAdminUser(session)){
-      client.auth.signOut();
+    if(event==="PASSWORD_RECOVERY"){
+
+      recoveryMode=true;
+
+      session=newSession;
+
+      showNewPassword();
+
+      return;
+    }
+
+    if(event==="SIGNED_OUT"){
+
       session=null;
-      showLogin();
+
+      clearAdminData();
+
+      if(!recoveryMode){
+
+        showLogin();
+      }
+
+      return;
+    }
+
+    if(event==="TOKEN_REFRESHED"){
+
+      session=newSession;
+
+      return;
+    }
+
+    if(event==="SIGNED_IN"&&authReady){
+
+      session=newSession;
+
+      if(!isAdminUser(session)&&!recoveryMode){
+
+        session=null;
+
+        showLogin();
+
+        setTimeout(()=>{
+          client.auth.signOut();
+        },0);
+      }
     }
   }
-});
+);
 
-/* 初期化：以前のセッションを再利用せず、ログイン画面から開始 */
+/* 初期化 */
+
 (async function init(){
+
   showLogin();
 
-  /*
-   * メールのリカバリーリンクで戻ってきた場合は、
-   * SupabaseがURLから復旧セッションを読み取るのを待つ。
-   */
+  updateAIStats();
+
+  updateControls();
+
   try{
-    const {data,error}=await client.auth.getSession();
+
+    const {data,error}=
+      await client.auth.getSession();
+
     if(error)throw error;
 
-    const urlParams=new URLSearchParams(window.location.search);
-    const hashParams=new URLSearchParams(window.location.hash.replace(/^#/,""));
+    const urlParams=
+      new URLSearchParams(
+        window.location.search
+      );
+
+    const hashParams=
+      new URLSearchParams(
+        window.location.hash.replace(/^#/,"")
+      );
 
     const isRecovery=
+      recoveryMode||
       urlParams.get("type")==="recovery"||
       hashParams.get("type")==="recovery";
 
     if(isRecovery){
+
       recoveryMode=true;
-      session=data.session||null;
+
+      session=data.session||session||null;
+
       showNewPassword();
+
     }else{
-      /*
-       * 通常アクセス時はセッションが存在していても
-       * 管理画面を自動表示しない。
-       */
+
       if(data.session){
+
         await client.auth.signOut();
       }
+
       session=null;
+
       showLogin();
     }
 
   }catch(error){
+
     console.error(error);
+
     session=null;
+
     showLogin();
-    setStatus("loginStatus","初期化に失敗しました。接続設定を確認してください。","error");
+
+    setStatus(
+      "loginStatus",
+      "初期化に失敗しました。接続設定を確認してください。",
+      "error"
+    );
+
   }finally{
+
     authReady=true;
   }
 })();
 
 })();
 </script>
+
 </body>
 </html>
